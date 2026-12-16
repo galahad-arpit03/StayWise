@@ -32,6 +32,31 @@ npm run mobile                         # Expo dev server for Android
 
 `npm run db:up` prints the local URLs. Supabase Studio, a dashboard for browsing tables, is at http://127.0.0.1:54323.
 
+## Frontend
+
+The app in `apps/mobile` runs on Android and the web from one codebase. It works fully with **sample data** and does not need the backend yet: two PGs in Bengaluru, an owner, a manager and a tenant. On the web, changes are kept in the browser until the next day; use **More → Reset sample data** to start again.
+
+Open a sample account directly: `http://localhost:8081/?as=owner`, `?as=manager` or `?as=tenant`.
+
+| Role | Screens |
+|---|---|
+| Owner and manager | Today, bed map, tenants, tenant profile, add tenant (4 steps), money (dues, UPI to confirm, payments, cash and handovers, deposits), record payment, receipt, move-out settlement, complaints, notices, notifications, PG and role switcher |
+| Owner only | My PGs, add PG with bulk rooms, PG details with joining QR code, managers and invitations |
+| Tenant | Home, pay rent by UPI (QR code and reference number), payments and receipts, my stay and documents, give notice, requests, notices |
+
+On a wide screen the menu is a sidebar; on a phone it is a bottom tab bar.
+
+```
+apps/mobile/src/
+  app/          Screens (Expo Router: every file is a route)
+  components/   Design system (ui/), app shell, shared domain pieces
+  data/         Types, sample data, rules (logic.ts), selectors and the store
+  theme/        Colours, type and spacing
+  lib/          Status labels
+```
+
+`data/logic.ts` holds the rules (due status, part-month rent, oldest-due-first allocation, bed status from stays) as plain functions, so they can move to the backend unchanged. Money helpers live in `packages/shared` with tests.
+
 ## Database
 
 The database is PostgreSQL on [Supabase](https://supabase.com): locally through the Supabase CLI, and in the cloud in the Mumbai region. Supabase is used for the database and file storage only. Login, permissions and money rules live in the backend.

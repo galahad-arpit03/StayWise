@@ -33,3 +33,16 @@ Estimates assume two developers. They are planning figures, not promises.
 - [ ] Continuous integration (typecheck and tests on every push)
 - [ ] A live server in India
 - [ ] Colours, logo and basic design
+
+## Frontend status
+
+The frontend for phases 1 to 4 is built and runs on sample data, with no backend yet. Every screen for the Owner, Manager and Tenant roles in the first release works, on Android and the web. See the README for the list.
+
+Still to do on the frontend:
+- [ ] Hindi translation (the plan wants English and Hindi from the start)
+- [ ] Real document upload with the camera (buttons only mark documents as uploaded for now)
+- [ ] Excel import of existing tenants
+- [ ] Reports with Excel and PDF download
+- [ ] Warden role (later phase)
+- [ ] Connect every screen to the backend once it exists
+
