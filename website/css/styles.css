@@ -346,21 +346,12 @@ section > * { max-width: var(--max); margin-inline: auto; }
 @media (max-width: 900px) { .plat__grid { grid-template-columns: 1fr; } .plat__phone { right: 0; } }
 
 /* ================= PRICING ================= */
-.pricing { background: var(--stone); }
-.price { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-radius: 28px; overflow: hidden; background: var(--paper); box-shadow: 0 0 0 1px var(--line), 0 40px 80px -50px rgb(6 33 29 / .35); }
-.price__big { padding: clamp(32px, 5vw, 64px); background: #FBE3B0; display: flex; flex-direction: column; align-items: flex-start; }
-.price__label { font-size: 14px; font-weight: 500; color: #6B4510; }
-.price__num { font: 400 clamp(6rem, 13vw, 11rem)/.85 var(--serif); color: var(--night); letter-spacing: -.03em; margin-top: 18px; }
-.price__sub { margin-top: 18px; color: #4A3A20; max-width: 30ch; }
-.price__big .btn { margin-top: 36px; }
-.price__list { padding: clamp(28px, 4vw, 56px); margin: 0; align-self: center; }
-.price__note { max-width: 64ch; margin: 36px auto 0; text-align: center; color: var(--muted); font-size: 15px; }
-@media (max-width: 800px) { .price { grid-template-columns: 1fr; } }
 
 /* ================= FAQ ================= */
 .faq__grid { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
 .faq__grid .head { position: sticky; top: calc(var(--nav-h) + 40px); }
 .faq__grid .lead a { color: var(--brand); text-underline-offset: 3px; }
+.next { background: var(--stone); }
 .faq details { border-top: 1px solid var(--line); }
 .faq details:last-child { border-bottom: 1px solid var(--line); }
 .faq summary { list-style: none; cursor: pointer; padding: 26px 56px 26px 0; position: relative; font: 400 clamp(1.35rem, 2vw, 1.7rem)/1.2 var(--serif); color: var(--ink); }
