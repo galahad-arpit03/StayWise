@@ -57,7 +57,7 @@ const WEB3FORMS_KEY = '';
   }
 
   /* ---------- Reveal on scroll ---------- */
-  const revealEls = $$('.reveal');
+  const revealEls = $$('.rv');
   if ('IntersectionObserver' in window && !reduce) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
@@ -66,7 +66,7 @@ const WEB3FORMS_KEY = '';
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
     revealEls.forEach((el) => io.observe(el));
     // Stagger grid tiles
-    $$('.grid .tile').forEach((t, k) => t.style.setProperty('--d', `${(k % 3) * 0.08}s`));
+    $$('.idx div, .tr div').forEach((t, k) => t.style.setProperty('--d', `${(k % 3) * 0.08}s`));
     $$('.faq details').forEach((d, k) => d.style.setProperty('--d', `${k * 0.05}s`));
   } else {
     revealEls.forEach((el) => el.classList.add('in'));
@@ -113,8 +113,8 @@ const WEB3FORMS_KEY = '';
   /* ---------- Scroll-driven effects ---------- */
   const progress = $('.progress span');
   const laptop = $('[data-tilt-target]');
-  const hero = $('.hero');
-  const stackCards = $$('[data-stack] .card-s');
+  const show = $('.show');
+  const stackCards = $$('[data-stack] .sc');
   const day = $('[data-hscroll]');
   const dayTrack = $('[data-hscroll-track]');
   const dayBar = $('[data-hscroll-bar]');
@@ -162,10 +162,11 @@ const WEB3FORMS_KEY = '';
     if (reduce) return;
 
     // Hero laptop flattens as you scroll
-    if (laptop && hero) {
-      const p = clamp(y / (hero.offsetHeight * 0.55));
-      laptop.style.setProperty('--rx', `${18 * (1 - p)}deg`);
-      laptop.style.setProperty('--sc', `${0.94 + 0.06 * p}`);
+    if (laptop && show) {
+      const r = show.getBoundingClientRect();
+      const p = clamp((vh - r.top) / (vh * 0.85));
+      laptop.style.setProperty('--rx', `${14 * (1 - p)}deg`);
+      laptop.style.setProperty('--sc', `${0.95 + 0.05 * p}`);
     }
 
     // Parallax
@@ -248,7 +249,7 @@ const WEB3FORMS_KEY = '';
 
   /* ---------- Role tabs ---------- */
   const tabs = $$('[data-role]');
-  const ink = $('.roles__ink');
+  const ink = $('.tabs__ink');
   const moveInk = (btn) => {
     if (!ink || !btn) return;
     ink.style.width = `${btn.offsetWidth}px`;
