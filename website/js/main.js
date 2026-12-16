@@ -315,10 +315,12 @@ const WEB3FORMS_KEY = '903676bc-ce98-44ad-b372-830858101537';
         setStatus("Sorry, this form isn't connected yet, so your message wasn't sent. Please try again soon.", 'err');
         return;
       }
-      const data = Object.fromEntries(new FormData(form).entries());
-      delete data.botcheck;
-      data.access_key = WEB3FORMS_KEY;
-      if (data.email) data.replyto = data.email;
+      // Sent as a plain form post (no JSON header), so the browser makes one
+      // request and skips the CORS preflight.
+      const data = new FormData(form);
+      data.delete('botcheck');
+      data.set('access_key', WEB3FORMS_KEY);
+      if (data.get('email')) data.set('replyto', data.get('email'));
 
       submit.disabled = true;
       submit.classList.add('is-loading');
@@ -326,8 +328,8 @@ const WEB3FORMS_KEY = '903676bc-ce98-44ad-b372-830858101537';
       try {
         const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(data),
+          headers: { Accept: 'application/json' },
+          body: data,
         });
         const json = await res.json().catch(() => ({}));
         if (!res.ok || !json.success) throw new Error(json.message || `HTTP ${res.status}`);
