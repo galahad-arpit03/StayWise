@@ -6,7 +6,7 @@ Estimates assume two developers. They are planning figures, not promises.
 
 | Phase | Weeks | What is built | Finished when |
 |---|---|---|---|
-| **0. Setup** | 1 | Project structure, backend, database, server, design basics | A blank app runs on Android and web, backed by a live server |
+| **0. Setup** | 1 | Project structure, backend, Supabase database, server, design basics | A blank app runs on Android and web, backed by a live server |
 | **1. Base** | 4 | Login, invitations, Owner, Manager and Tenant roles, PGs, rooms, beds with live status, audit log | An owner can set up a real PG without help |
 | **2. Tenants** | 2 | Move-in, tenant details and documents, move-out, bed transfer | A PG's current tenants are all in the app |
 | **3. Money** | 4 | Monthly rent created automatically, part-month rent, payments, receipts, deposits, late fees, manager cash handovers | The app's figures match the PG's paper register for one month |
@@ -26,8 +26,10 @@ Estimates assume two developers. They are planning figures, not promises.
 - [x] Monorepo with npm workspaces
 - [x] Expo app (Android and web) and NestJS backend with a `/health` endpoint
 - [x] Shared package
-- [x] Local PostgreSQL via Docker Compose
-- [ ] Drizzle set up and connected to the database
+- [x] Local Supabase (PostgreSQL 17) via the Supabase CLI
+- [x] Drizzle connected; `/health` reports whether the database is reachable
+- [x] Migrations from Drizzle go into `supabase/migrations`
+- [ ] Cloud Supabase project in the Mumbai region, linked with `supabase link`
 - [ ] Continuous integration (typecheck and tests on every push)
 - [ ] A live server in India
 - [ ] Colours, logo and basic design

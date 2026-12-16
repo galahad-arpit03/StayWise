@@ -799,13 +799,13 @@ The whole project uses **TypeScript**, so one team can work on every part and sh
 | Mobile and web app | React Native with Expo | One codebase for Android, iPhone and web |
 | Admin and public site | Next.js | Fast public pages that search engines can read |
 | Backend | NestJS | Clear structure and one place for access checks |
-| Database | PostgreSQL | Reliable for money and connected records |
+| Database | PostgreSQL, hosted on Supabase (Mumbai region) | Reliable for money and connected records; Supabase handles backups and upgrades |
 | Database access | Drizzle | Typed queries with control over SQL |
-| Scheduled work | pg-boss | Runs on PostgreSQL, so no extra server is needed |
-| Files | S3-compatible private storage | Documents are never public |
+| Scheduled work | pg-boss | Runs on PostgreSQL, so no extra server is needed. Connects through Supabase's direct or session connection |
+| Files | Supabase Storage, private buckets | Documents are never public |
 | Push notifications | Firebase Cloud Messaging | Free and works with Expo |
 | Subscription payment | Razorpay or Cashfree | Needed only when paid plans begin |
-| Hosting | Docker on a server in India | Low cost and easy to move |
+| Hosting | Backend in Docker on a server in India; database and files on Supabase | Low cost and easy to move |
 | Error tracking | Sentry or similar | Finds problems before users report them |
 
 The backend is **one application with clear modules**, not many small services. That is simpler and cheaper to run, and a module can be separated later if needed.
@@ -950,7 +950,8 @@ These are planning estimates and should be checked before launch.
 
 | Item | Approximate cost |
 |---|---|
-| Server, at small scale | ₹1,000–2,000 per month |
+| Server for the backend, at small scale | ₹1,000–2,000 per month |
+| Supabase (database and files) | Free while building; Pro plan about US$25 per month at launch |
 | Domain | About ₹1,000 per year |
 | Google Play account | US$25, once |
 | Apple developer account | US$99 per year, only when the iPhone app is released |
@@ -1007,6 +1008,7 @@ These can appear to owners as Coming soon.
 | Approval before subscription payment | Avoids refunds for rejected registrations |
 | Expired accounts become restricted, not deleted | Protects owners and tenants |
 | One codebase for mobile and web | Less work and consistent behaviour |
+| Supabase for the database and files only; login, permissions and money rules stay in the NestJS backend | No database server to run, while the server still decides access and money rules stay testable |
 
 ### Still open
 

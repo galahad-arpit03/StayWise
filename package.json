@@ -13,9 +13,16 @@
     "api": "npm run start:dev -w @staywise/api",
     "mobile": "npm run start -w @staywise/mobile",
     "web": "npm run web -w @staywise/mobile",
-    "db:up": "docker compose up -d db",
-    "db:down": "docker compose down",
+    "db:up": "supabase start",
+    "db:down": "supabase stop",
     "test": "npm run test --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspaces --if-present"
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "db:status": "supabase status",
+    "db:generate": "npm run db:generate -w @staywise/api",
+    "db:migrate": "supabase migration up",
+    "db:reset": "supabase db reset"
+  },
+  "devDependencies": {
+    "supabase": "^3.6.0"
   }
 }

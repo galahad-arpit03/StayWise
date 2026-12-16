@@ -16,11 +16,12 @@ describe('AppController (e2e)', () => {
     await app.init();
   });
 
+  // Needs the local database: run `npm run db:up` first.
   it('/health (GET)', () => {
     return request(app.getHttpServer())
       .get('/health')
       .expect(200)
-      .expect({ status: 'ok', app: 'StayWise' });
+      .expect({ status: 'ok', app: 'StayWise', database: 'up' });
   });
 
   afterEach(async () => {
