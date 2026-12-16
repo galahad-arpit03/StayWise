@@ -39,7 +39,7 @@ img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 p { margin: 0; }
 h1, h2, h3, h4 { margin: 0; color: var(--ink); font-weight: 400; }
-h2 { font: 400 clamp(2.6rem, 5.4vw, 4.75rem)/1 var(--serif); letter-spacing: -.015em; max-width: 15ch; text-wrap: balance; }
+h2 { font: 400 clamp(2.6rem, 5.4vw, 4.75rem)/1 var(--serif); letter-spacing: -.015em; text-wrap: balance; }
 h3 { font: 400 clamp(1.9rem, 3vw, 2.9rem)/1.04 var(--serif); letter-spacing: -.01em; text-wrap: balance; }
 ::selection { background: var(--lamp); color: var(--night); }
 :focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; border-radius: 6px; }
