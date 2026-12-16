@@ -114,35 +114,29 @@ const WEB3FORMS_KEY = '';
   const progress = $('.progress span');
   const laptop = $('[data-tilt-target]');
   const show = $('.show');
-  const stackCards = $$('[data-stack] .sc');
-  const day = $('[data-hscroll]');
-  const dayTrack = $('[data-hscroll-track]');
-  const dayBar = $('[data-hscroll-bar]');
+  // Pinned sections whose content moves sideways as you scroll down
+  const pins = $$('[data-hscroll]').map((el) => ({
+    el,
+    track: $('[data-hscroll-track]', el),
+    bar: $('[data-hscroll-bar]', el),
+    cards: $$('.sc', el),
+    distance: 0,
+  }));
   const parallaxEls = $$('[data-parallax]');
   const zoomEl = $('[data-zoom]');
 
   let vh = window.innerHeight;
   let vw = window.innerWidth;
   let lastY = window.scrollY;
-  let dayDistance = 0;
-
-  const horizontalEnabled = () => !reduce && vw > 640;
 
   const layout = () => {
     vh = window.innerHeight;
     vw = window.innerWidth;
-    if (day && dayTrack) {
-      if (horizontalEnabled()) {
-        day.classList.remove('is-static');
-        dayDistance = Math.max(0, dayTrack.scrollWidth - vw);
-        day.style.height = `${vh + dayDistance}px`;
-      } else {
-        day.classList.add('is-static');
-        day.style.height = '';
-        dayTrack.style.transform = '';
-        dayDistance = 0;
-      }
-    }
+    pins.forEach((pin) => {
+      if (reduce || !pin.track) return;
+      pin.distance = Math.max(0, pin.track.scrollWidth - vw);
+      pin.el.style.height = `${vh + pin.distance}px`;
+    });
   };
 
   const update = () => {
@@ -184,24 +178,18 @@ const WEB3FORMS_KEY = '';
       litWords.forEach((w, k) => w.classList.toggle('on', k < n));
     }
 
-    // Stacking cards: each card shrinks and dims as the next one slides over it
-    stackCards.forEach((card, k) => {
-      const next = stackCards[k + 1];
-      if (!next) { card.style.setProperty('--p', 0); return; }
-      const top = card.getBoundingClientRect().top;
-      const nextTop = next.getBoundingClientRect().top;
-      const h = card.offsetHeight;
-      const p = clamp(1 - (nextTop - top) / h);
-      card.style.setProperty('--p', p.toFixed(3));
+    // Pinned sections: move the track sideways; the card nearest the centre is in focus
+    pins.forEach((pin) => {
+      if (!pin.distance) return;
+      const p = clamp(-pin.el.getBoundingClientRect().top / pin.distance);
+      pin.track.style.transform = `translate3d(${(-p * pin.distance).toFixed(1)}px,0,0)`;
+      if (pin.bar) pin.bar.style.transform = `scaleX(${p})`;
+      pin.cards.forEach((card) => {
+        const r = card.getBoundingClientRect();
+        const f = clamp(1 - Math.abs(r.left + r.width / 2 - vw / 2) / r.width);
+        card.style.setProperty('--f', f.toFixed(3));
+      });
     });
-
-    // Horizontal pinned timeline
-    if (day && dayTrack && dayDistance > 0) {
-      const r = day.getBoundingClientRect();
-      const p = clamp(-r.top / dayDistance);
-      dayTrack.style.transform = `translate3d(${-p * dayDistance}px,0,0)`;
-      if (dayBar) dayBar.style.transform = `scaleX(${p})`;
-    }
 
     // Zoom in on the platforms art
     if (zoomEl) {
