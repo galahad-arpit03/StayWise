@@ -5,7 +5,7 @@
  * that should receive enquiries). It is safe to be public: it can only send
  * form messages to that email.
  */
-const WEB3FORMS_KEY = '';
+const WEB3FORMS_KEY = '903676bc-ce98-44ad-b372-830858101537';
 
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
