@@ -32,7 +32,7 @@
         <a href="#pricing">Pricing</a>
         <a href="#faq">Questions</a>
       </nav>
-      <a class="btn btn--light btn--sm nav__cta" href="#contact">Get early access</a>
+      <a class="btn btn--light btn--sm nav__cta" href="contact.html">Get early access</a>
       <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" data-menu-toggle><span></span><span></span></button>
     </div>
     <div class="nav__sheet" data-menu>
@@ -41,7 +41,7 @@
       <a href="#roles">For your team</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">Questions</a>
-      <a class="btn btn--dark" href="#contact">Get early access</a>
+      <a class="btn btn--dark" href="contact.html">Get early access</a>
     </div>
   </header>
 
@@ -53,7 +53,7 @@
           <h1 class="hero__title" data-split>The calm way<br /> to run a PG.</h1>
           <p class="hero__lead fade" style="--d:.5s">Every bed, every rupee and every request in one app for you, your managers and your tenants. Rent goes straight to your account. StayWise never touches it.</p>
           <div class="hero__ctas fade" style="--d:.65s">
-            <a class="btn btn--light btn--lg" href="#contact">Get early access <span class="arr" aria-hidden="true">→</span></a>
+            <a class="btn btn--light btn--lg" href="contact.html">Get early access <span class="arr" aria-hidden="true">→</span></a>
             <a class="btn btn--line btn--lg" href="#features">See the app</a>
           </div>
           <p class="hero__note fade" style="--d:.8s">Free at launch. Android, iPhone and web.</p>
@@ -471,7 +471,7 @@
           <p class="price__label">Launch plan</p>
           <p class="price__num">Free</p>
           <p class="price__sub">For every owner who joins at launch. No card needed.</p>
-          <a class="btn btn--dark btn--lg" href="#contact">Get early access <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn--dark btn--lg" href="contact.html">Get early access <span class="arr" aria-hidden="true">→</span></a>
         </div>
         <ul class="rules price__list">
           <li>Beds, rent, UPI, cash, deposits and move-out</li>
@@ -506,7 +506,7 @@
       <div class="faq__grid">
         <header class="head">
           <h2 class="rv">Questions.</h2>
-          <p class="lead rv">Something else? <a href="#contact">Ask us</a>.</p>
+          <p class="lead rv">Something else? <a href="contact.html">Ask us</a>.</p>
         </header>
         <div class="faq__list">
           <details class="rv"><summary>Does StayWise collect rent on my behalf?</summary><div><p>No. Tenants pay by UPI straight to your bank account, or in cash to you or your manager. StayWise records the payment; it never holds the money.</p></div></details>
@@ -520,59 +520,12 @@
       </div>
     </section>
 
-    <!-- CONTACT -->
-    <section class="contact" id="contact">
-      <div class="contact__grid">
-        <div class="contact__copy">
-          <h2 class="rv">Let's set up your PG.</h2>
-          <p class="lead rv">Tell us a little about your property. We'll get back to you, show you the app and help you set up your beds and tenants.</p>
-          <ul class="rules rules--light rv">
-            <li>Free at launch, no card needed</li>
-            <li>We help you move your tenants in</li>
-            <li>For one PG or many</li>
-          </ul>
-        </div>
-
-        <form class="form rv" data-form novalidate>
-          <input type="hidden" name="subject" value="New StayWise enquiry from the website" />
-          <input type="hidden" name="from_name" value="StayWise website" />
-          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-
-          <div class="form__row">
-            <label class="field" for="f-name"><span>Your name</span><input id="f-name" name="name" autocomplete="name" required maxlength="80" /><em class="field__err">Please enter your name.</em></label>
-            <label class="field" for="f-phone"><span>Phone</span><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+91" maxlength="20" /><em class="field__err">Please enter a valid phone number.</em></label>
-          </div>
-          <label class="field" for="f-email"><span>Email <small>optional</small></span><input id="f-email" name="email" type="email" autocomplete="email" maxlength="120" /><em class="field__err">Please enter a valid email, or leave it empty.</em></label>
-
-          <fieldset class="field">
-            <legend>I am</legend>
-            <div class="seg">
-              <label><input type="radio" name="role" value="PG owner" checked /><span>PG owner</span></label>
-              <label><input type="radio" name="role" value="PG manager" /><span>Manager</span></label>
-              <label><input type="radio" name="role" value="Other" /><span>Other</span></label>
-            </div>
-          </fieldset>
-
-          <div class="form__row">
-            <label class="field" for="f-beds"><span>Number of beds</span>
-              <select id="f-beds" name="beds">
-                <option value="">Choose</option>
-                <option>Under 20</option><option>20 to 50</option><option>50 to 100</option><option>100 to 250</option><option>More than 250</option>
-              </select>
-            </label>
-            <label class="field" for="f-city"><span>City</span><input id="f-city" name="city" autocomplete="address-level2" maxlength="60" /></label>
-          </div>
-          <label class="field" for="f-msg"><span>Message <small>optional</small></span><textarea id="f-msg" name="message" rows="4" maxlength="2000" placeholder="How many PGs, how you collect rent today, anything you'd like to know"></textarea></label>
-
-          <button class="btn btn--dark btn--lg btn--block" type="submit" data-submit><span class="btn__label">Send</span> <span class="arr" aria-hidden="true">→</span></button>
-          <p class="form__status" role="status" aria-live="polite" data-status></p>
-          <p class="form__fine">We use your details only to reply to you.</p>
-          <div class="form__done" tabindex="-1" data-done>
-            <svg class="tick" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" /><path d="m15 27 7 7 15-16" /></svg>
-            <h3>Thank you. We've got it.</h3>
-            <p>We'll get back to you soon to set up your PG.</p>
-          </div>
-        </form>
+    <!-- CONTACT BAND -->
+    <section class="cta">
+      <div class="cta__in">
+        <h2 class="rv">Let's set up your PG.</h2>
+        <p class="lead rv">Tell us about your property and we'll show you the app and help you move your beds and tenants in.</p>
+        <a class="btn btn--light btn--lg rv" href="contact.html">Get in touch <span class="arr" aria-hidden="true">→</span></a>
       </div>
     </section>
   </main>
@@ -585,7 +538,7 @@
       </div>
       <nav class="footer__links" aria-label="Footer">
         <div><h4>Product</h4><a href="#features">Features</a><a href="#day">How it works</a><a href="#roles">For your team</a><a href="#pricing">Pricing</a></div>
-        <div><h4>Help</h4><a href="#faq">Questions</a><a href="#contact">Contact</a></div>
+        <div><h4>Help</h4><a href="#faq">Questions</a><a href="contact.html">Contact</a></div>
       </nav>
     </div>
     <div class="footer__word" aria-hidden="true">StayWise</div>

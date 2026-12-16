@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact StayWise: get early access</title>
+  <meta name="description" content="Tell us about your PG. We'll show you StayWise and help you set up your beds and tenants. Free at launch." />
+  <meta name="theme-color" content="#06211D" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <meta property="og:title" content="Contact StayWise" />
+  <meta property="og:description" content="Beds, rent, UPI, cash, deposits, complaints and notices in one app. Rent goes straight to you." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/img/d-today.jpg" />
+  <link rel="preload" href="assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="page-contact">
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" data-nav>
+    <div class="nav__in">
+      <a class="brand" href="index.html" aria-label="StayWise home">
+        <img src="assets/favicon.svg" alt="" width="30" height="30" />
+        <span>StayWise</span>
+      </a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="index.html#features">Features</a>
+        <a href="index.html#day">How it works</a>
+        <a href="index.html#roles">For your team</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="index.html#faq">Questions</a>
+      </nav>
+      <a class="btn btn--light btn--sm nav__cta" href="contact.html" aria-current="page">Get early access</a>
+      <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" data-menu-toggle><span></span><span></span></button>
+    </div>
+    <div class="nav__sheet" data-menu>
+      <a href="index.html#features">Features</a>
+      <a href="index.html#day">How it works</a>
+      <a href="index.html#roles">For your team</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#faq">Questions</a>
+      <a class="btn btn--dark" href="contact.html">Get early access</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <div class="contact__grid">
+        <div class="contact__copy">
+          <h1 class="contact__title rv">Let's set up your PG.</h1>
+          <p class="lead rv">Tell us a little about your property. We'll get back to you, show you the app and help you set up your beds and tenants.</p>
+          <ul class="rules rules--light rv">
+            <li>Free at launch, no card needed</li>
+            <li>We help you move your tenants in</li>
+            <li>For one PG or many</li>
+          </ul>
+          <ol class="steps rv">
+            <li><b>We call you back</b><span>At a time that suits you, to understand how your PG runs.</span></li>
+            <li><b>We show you the app</b><span>A short walkthrough on your phone or laptop.</span></li>
+            <li><b>We set it up together</b><span>Your rooms, beds, rent and tenants, ready to use.</span></li>
+          </ol>
+        </div>
+
+        <form class="form rv" data-form novalidate>
+          <input type="hidden" name="subject" value="New StayWise enquiry from the website" />
+          <input type="hidden" name="from_name" value="StayWise website" />
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+          <div class="form__row">
+            <label class="field" for="f-name"><span>Your name</span><input id="f-name" name="name" autocomplete="name" required maxlength="80" /><em class="field__err">Please enter your name.</em></label>
+            <label class="field" for="f-phone"><span>Phone</span><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+91" maxlength="20" /><em class="field__err">Please enter a valid phone number.</em></label>
+          </div>
+          <label class="field" for="f-email"><span>Email <small>optional</small></span><input id="f-email" name="email" type="email" autocomplete="email" maxlength="120" /><em class="field__err">Please enter a valid email, or leave it empty.</em></label>
+
+          <fieldset class="field">
+            <legend>I am</legend>
+            <div class="seg">
+              <label><input type="radio" name="role" value="PG owner" checked /><span>PG owner</span></label>
+              <label><input type="radio" name="role" value="PG manager" /><span>Manager</span></label>
+              <label><input type="radio" name="role" value="Other" /><span>Other</span></label>
+            </div>
+          </fieldset>
+
+          <div class="form__row">
+            <label class="field" for="f-beds"><span>Number of beds</span>
+              <select id="f-beds" name="beds">
+                <option value="">Choose</option>
+                <option>Under 20</option><option>20 to 50</option><option>50 to 100</option><option>100 to 250</option><option>More than 250</option>
+              </select>
+            </label>
+            <label class="field" for="f-city"><span>City</span><input id="f-city" name="city" autocomplete="address-level2" maxlength="60" /></label>
+          </div>
+          <label class="field" for="f-msg"><span>Message <small>optional</small></span><textarea id="f-msg" name="message" rows="4" maxlength="2000" placeholder="How many PGs, how you collect rent today, anything you'd like to know"></textarea></label>
+
+          <button class="btn btn--dark btn--lg btn--block" type="submit" data-submit><span class="btn__label">Send</span> <span class="arr" aria-hidden="true">→</span></button>
+          <p class="form__status" role="status" aria-live="polite" data-status></p>
+          <p class="form__fine">We use your details only to reply to you.</p>
+          <div class="form__done" tabindex="-1" data-done>
+            <svg class="tick" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" /><path d="m15 27 7 7 15-16" /></svg>
+            <h3>Thank you. We've got it.</h3>
+            <p>We'll get back to you soon to set up your PG.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__top">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="30" height="30" /><span>StayWise</span></a>
+        <p class="footer__tag">PG management for owners, managers and tenants in India.</p>
+      </div>
+      <nav class="footer__links" aria-label="Footer">
+        <div><h4>Product</h4><a href="index.html#features">Features</a><a href="index.html#day">How it works</a><a href="index.html#roles">For your team</a><a href="index.html#pricing">Pricing</a></div>
+        <div><h4>Help</h4><a href="index.html#faq">Questions</a><a href="contact.html">Contact</a></div>
+      </nav>
+    </div>
+    <div class="footer__word" aria-hidden="true">StayWise</div>
+    <div class="footer__base"><span>© <span data-year>2026</span> StayWise</span><span>Screens show sample data.</span></div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

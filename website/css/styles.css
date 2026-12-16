@@ -416,6 +416,33 @@ section > * { max-width: var(--max); margin-inline: auto; }
 .form__done h3 { font-size: 2.2rem; }
 .form__done p { color: var(--muted); margin-top: 10px; }
 @media (max-width: 900px) { .contact__grid { grid-template-columns: 1fr; } }
+
+/* Contact page */
+.page-contact .contact { min-height: 100svh; padding-top: calc(var(--nav-h) + clamp(56px, 8vw, 120px)); }
+.contact__title { font: 400 clamp(3rem, 7vw, 6.4rem)/.95 var(--serif); letter-spacing: -.02em; color: var(--cream); text-wrap: balance; }
+.page-contact .contact .lead { margin-top: 24px; max-width: 46ch; }
+.steps { list-style: none; counter-reset: s; padding: 0; margin: 44px 0 0; max-width: 440px; display: grid; gap: 22px; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 16px; }
+.steps li::before { content: counter(s); grid-row: span 2; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font: 500 15px/1 var(--sans); color: var(--night); background: var(--lamp); }
+.steps b { font-weight: 500; color: var(--cream); padding-top: 2px; }
+.steps span { font-size: 14.5px; color: rgb(244 239 230 / .6); margin-top: 2px; }
+.page-contact .contact__copy { position: sticky; top: calc(var(--nav-h) + 40px); }
+@media (max-width: 900px) {
+  .page-contact .contact__grid { gap: 0; }
+  .page-contact .contact__copy { display: contents; }
+  .page-contact .contact__title { order: 1; }
+  .page-contact .contact .lead { order: 2; }
+  .page-contact .form { order: 3; margin-top: 32px; }
+  .page-contact .contact .rules { display: none; }
+  .page-contact .steps { order: 4; margin-top: 48px; }
+}
+
+/* Home page contact band */
+.cta { background: radial-gradient(60% 90% at 50% 0%, rgb(15 118 110 / .5), transparent 70%), var(--night); color: var(--cream); text-align: center; }
+.cta__in { display: grid; justify-items: center; }
+.cta h2 { color: var(--cream); font-size: clamp(2.8rem, 6.4vw, 5.6rem); }
+.cta .lead { color: rgb(244 239 230 / .66); max-width: 48ch; margin: 22px auto 0; }
+.cta .btn { margin-top: 36px; }
 @media (max-width: 560px) { .form__row { grid-template-columns: 1fr; } }
 
 /* ================= FOOTER ================= */
