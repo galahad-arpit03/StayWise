@@ -15,6 +15,7 @@ packages/
   shared/    Types, roles and money rules used by both
 supabase/    Supabase config and database migrations
 docs/        Plan and phases
+website/     Marketing website (static HTML, CSS and JS)
 ```
 
 ## Getting started
@@ -70,6 +71,15 @@ The database is PostgreSQL on [Supabase](https://supabase.com): locally through 
 | `npm run db:reset` | Rebuild the local database from all migrations (deletes local data) |
 
 To change the database: edit `apps/api/src/db/schema.ts`, run `npm run db:generate`, check the new SQL file in `supabase/migrations/`, then run `npm run db:migrate`.
+
+## Website
+
+`website/` is the public marketing site, live at https://galahad-arpit03.github.io/StayWise/. It is plain HTML, CSS and JavaScript with no build step.
+
+- Preview locally: `python3 -m http.server 8000 -d website`, then open http://localhost:8000.
+- Contact form: uses [Web3Forms](https://web3forms.com). Put the access key in `WEB3FORMS_KEY` at the top of `website/js/main.js`.
+- Publish: `git subtree push --prefix website origin gh-pages`. GitHub Pages serves the `gh-pages` branch.
+- Screenshots in `website/assets/img/` come from the app with its sample data.
 
 ## Checks
 
