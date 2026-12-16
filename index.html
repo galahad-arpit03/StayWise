@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StayWise: PG management app for owners, managers and tenants</title>
+  <meta name="description" content="StayWise runs your PG: a live bed map, monthly rent, UPI paid straight to you, cash tracked from manager to owner, move-out settlement, complaints and notices. Free at launch." />
+  <meta name="theme-color" content="#0F766E" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <meta property="og:title" content="StayWise: run your PG from your phone" />
+  <meta property="og:description" content="Beds, rent, UPI, cash, deposits, complaints and notices in one app. Rent goes straight to you." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/img/d-today.jpg" />
+  <link rel="preload" href="assets/fonts/Inter_800ExtraBold.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="preload" href="assets/fonts/Inter_400Regular.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 18h18M3 18v2M21 18v2M5 10V6a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v4M8 10V8.5h3V10M13 10V8.5h3V10"/></symbol>
+      <symbol id="i-rupee" viewBox="0 0 24 24"><path d="M6 4h12M6 9h12M9 4c6 0 6 10 0 10H6l9 7"/></symbol>
+      <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M15.5 4.8a3.4 3.4 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></symbol>
+      <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></symbol>
+      <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-7.8 7.8a2.1 2.1 0 0 1-3-3L18 10l-1.7-1.3M9.3 6.3a4 4 0 0 1-5 5"/><path d="m3 3 6 6"/></symbol>
+      <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3 10v4a1 1 0 0 0 1 1h3l8 5V4L7 9H4a1 1 0 0 0-1 1zM7 15l1.5 5h2.5l-1-5M19 9a3.5 3.5 0 0 1 0 6"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></symbol>
+      <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16M15 9h3a2 2 0 0 1 2 2v10M2 21h20M8 7h3M8 11h3M8 15h3"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+      <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 3h14v18l-2.3-1.5L14.3 21 12 19.5 9.7 21l-2.4-1.5L5 21zM9 8h6M9 12h6M9 16h3"/></symbol>
+      <symbol id="i-exit" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M3 12h11M10 8l4 4-4 4"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+      <symbol id="i-history" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6L3.5 8.5M3.5 4v4.5H8M12 7.5V12l3 2"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+      <symbol id="i-food" viewBox="0 0 24 24"><path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 8h3.5"/></symbol>
+      <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3M20 16V6"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><path d="m11.2 11.8 8.3-8.3M16 7l2.5 2.5M14 9l2 2"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+      <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9.5V20h16V9.5M3 4h18l-1 5.5a2.8 2.8 0 0 1-5.3.3 2.8 2.8 0 0 1-5.4 0 2.8 2.8 0 0 1-5.3-.3zM10 20v-5h4v5"/></symbol>
+      <symbol id="i-transfer" viewBox="0 0 24 24"><path d="M3 7h13M12 3l4 4-4 4M21 17H8M12 13l-4 4 4 4"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></symbol>
+      <symbol id="i-android" viewBox="0 0 24 24"><path d="M5 10a7 7 0 0 1 14 0v7H5zM8 4 6.5 2M16 4l1.5-2M9 7.5v.01M15 7.5v.01M8 17v4M16 17v4"/></symbol>
+      <symbol id="i-apple" viewBox="0 0 24 24"><path d="M15.5 3c0 1.7-1.3 3.3-3 3.3 0-1.8 1.4-3.3 3-3.3zM17 12.5c0-2.2 1.8-3.2 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.6.8-3.3.8-.7 0-1.7-.8-2.9-.8C7.9 7.5 6 9 6 12.4c0 3.7 2.6 8.1 4.2 8.1.8 0 1.4-.6 2.3-.6s1.4.6 2.3.6c1.6 0 2.9-2.9 3.2-4-.1 0-2-.8-2-4z"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" data-nav>
+    <div class="nav__inner">
+      <a class="brand" href="#top" aria-label="StayWise home">
+        <img src="assets/favicon.svg" alt="" width="34" height="34" />
+        <span>Stay<b>Wise</b></span>
+      </a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#day">How it works</a>
+        <a href="#roles">For your team</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">Questions</a>
+      </nav>
+      <a class="btn btn--sm btn--primary nav__cta" href="#contact">Get early access</a>
+      <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" data-menu-toggle><span></span><span></span></button>
+    </div>
+    <div class="nav__sheet" data-menu>
+      <a href="#features">Features</a>
+      <a href="#day">How it works</a>
+      <a href="#roles">For your team</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">Questions</a>
+      <a class="btn btn--primary" href="#contact">Get early access</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="wrap hero__copy">
+        <p class="pill reveal"><span class="pill__dot"></span> Built for PGs in India · Free at launch</p>
+        <h1 class="hero__title" data-split>Run your PG <em>without</em> the register.</h1>
+        <p class="hero__lead reveal" style="--d:.35s">Beds, rent, UPI, cash, deposits, complaints and notices, in one app for the owner, the manager and every tenant. Rent goes straight to you. StayWise never touches it.</p>
+        <div class="hero__ctas reveal" style="--d:.5s">
+          <a class="btn btn--primary btn--lg" href="#contact">Get early access <svg class="ico"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--ghost btn--lg" href="#features">See what it does</a>
+        </div>
+        <ul class="hero__ticks reveal" style="--d:.65s">
+          <li><svg class="ico"><use href="#i-check"/></svg> Android, iPhone and web</li>
+          <li><svg class="ico"><use href="#i-check"/></svg> No commission on rent</li>
+          <li><svg class="ico"><use href="#i-check"/></svg> One account for many PGs</li>
+        </ul>
+      </div>
+
+      <div class="hero__stage" data-tilt>
+        <div class="device device--laptop" data-tilt-target>
+          <div class="device__bar"><i></i><i></i><i></i><span>staywise · Today</span></div>
+          <img src="assets/img/d-today.jpg" alt="The StayWise Today screen showing rent collected this month, vacant beds, late rent, deposits held and cash with managers" width="1440" height="900" />
+        </div>
+        <div class="device device--phone hero__phone" data-parallax="-0.08">
+          <img src="assets/img/p-home.jpg" alt="The tenant home screen with rent due and a Pay rent button" width="780" height="1688" />
+        </div>
+        <div class="float float--a" data-parallax="-0.14">
+          <span class="float__ico float__ico--ok"><svg class="ico"><use href="#i-check"/></svg></span>
+          <div><b>₹9,500 confirmed</b><small>UPI · Room 302 · Receipt SR-0354</small></div>
+        </div>
+        <div class="float float--b" data-parallax="-0.2">
+          <span class="float__ico float__ico--bed"><svg class="ico"><use href="#i-bed"/></svg></span>
+          <div><b>Bed 104 C is free</b><small>Vacant 10 days · ₹6,500</small></div>
+        </div>
+        <div class="float float--c" data-parallax="-0.1">
+          <span class="float__ico float__ico--cash"><svg class="ico"><use href="#i-swap"/></svg></span>
+          <div><b>₹41,000 handed over</b><small>Waiting for you to confirm</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <section class="marquee" aria-label="What StayWise covers">
+      <div class="marquee__track">
+        <ul>
+          <li>Live bed map</li><li>Monthly rent</li><li>UPI straight to you</li><li>Cash receipts</li><li>Manager cash</li><li>Deposits</li><li>Move-out settlement</li><li>Notice period</li><li>Complaints</li><li>Notices</li><li>Tenant documents</li><li>Many PGs</li>
+        </ul>
+        <ul aria-hidden="true">
+          <li>Live bed map</li><li>Monthly rent</li><li>UPI straight to you</li><li>Cash receipts</li><li>Manager cash</li><li>Deposits</li><li>Move-out settlement</li><li>Notice period</li><li>Complaints</li><li>Notices</li><li>Tenant documents</li><li>Many PGs</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ STATEMENT (scroll-lit words) ============ -->
+    <section class="statement">
+      <div class="wrap">
+        <p class="eyebrow">Why StayWise</p>
+        <p class="statement__text" data-lit>Rent in a notebook. Cash in a manager's pocket. Complaints in a WhatsApp group nobody reads. An empty bed nobody noticed for a month. StayWise puts every bed, every rupee and every request in one place, so you always know where your PG stands.</p>
+      </div>
+    </section>
+
+    <!-- ============ STACKING FEATURE CARDS ============ -->
+    <section class="stack" id="features">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow reveal">Features</p>
+          <h2 class="reveal">Everything a PG runs on.<br /><span class="muted">Nothing it doesn't.</span></h2>
+        </header>
+
+        <div class="stack__list" data-stack>
+          <article class="card-s" style="--i:0">
+            <div class="card-s__copy">
+              <span class="tag"><svg class="ico"><use href="#i-bed"/></svg> Live bed map</span>
+              <h3>See every bed at a glance.</h3>
+              <p>Floors, rooms and beds, coloured by status: vacant, reserved, occupied, on notice or blocked. Status comes from real stays, so it is never out of date.</p>
+              <ul class="checks">
+                <li>Days vacant on every empty bed, so lost rent is visible</li>
+                <li>Filter by status across all your PGs</li>
+                <li>Block a bed for repairs without losing its history</li>
+              </ul>
+            </div>
+            <figure class="card-s__media"><div class="device device--browser"><div class="device__bar"><i></i><i></i><i></i></div><img loading="lazy" src="assets/img/d-beds.jpg" alt="Bed map with rooms per floor and each bed coloured by status" width="1440" height="900" /></div></figure>
+          </article>
+
+          <article class="card-s card-s--mint" style="--i:1">
+            <div class="card-s__copy">
+              <span class="tag"><svg class="ico"><use href="#i-qr"/></svg> Rent and UPI</span>
+              <h3>Rent is created every month. Paid straight to you.</h3>
+              <p>Dues are made automatically for every tenant. Tenants scan your UPI QR with the amount filled in and pay your bank account directly. A payment counts only after you check your bank and confirm it.</p>
+              <ul class="checks">
+                <li>First month charged by days stayed</li>
+                <li>A UPI reference number can't be used twice</li>
+                <li>Paid, part-paid and late at a glance</li>
+              </ul>
+            </div>
+            <figure class="card-s__media"><div class="device device--browser"><div class="device__bar"><i></i><i></i><i></i></div><img loading="lazy" src="assets/img/d-confirm.jpg" alt="UPI payments waiting for the owner to confirm, each with its reference number" width="1440" height="900" /></div></figure>
+          </article>
+
+          <article class="card-s card-s--dark" style="--i:2">
+            <div class="card-s__copy">
+              <span class="tag"><svg class="ico"><use href="#i-swap"/></svg> Cash and handovers</span>
+              <h3>Know exactly how much cash your manager holds.</h3>
+              <p>Every cash payment records who collected it, and the tenant gets a receipt straight away. When a manager hands cash over, it counts only after you confirm it, or you mark it disputed.</p>
+              <ul class="checks">
+                <li>Cash with each manager, for each PG</li>
+                <li>Numbered receipts that are never reused</li>
+                <li>Confirmed payments can't be edited or deleted</li>
+              </ul>
+            </div>
+            <figure class="card-s__media"><div class="device device--browser"><div class="device__bar"><i></i><i></i><i></i></div><img loading="lazy" src="assets/img/d-cash.jpg" alt="Cash with each manager and the list of handovers to confirm" width="1440" height="900" /></div></figure>
+          </article>
+
+          <article class="card-s" style="--i:3">
+            <div class="card-s__copy">
+              <span class="tag"><svg class="ico"><use href="#i-users"/></svg> Tenants and move-in</span>
+              <h3>Add a tenant in under a minute.</h3>
+              <p>Pick a vacant bed, enter their details, set rent and deposit, and see the first month's rent before you save. ID proof, photo, agreement and police verification stay with the tenant's profile.</p>
+              <ul class="checks">
+                <li>Four simple steps: bed, details, rent, review</li>
+                <li>Documents visible only to the owner and permitted managers</li>
+                <li>Call or WhatsApp a tenant from their profile</li>
+              </ul>
+            </div>
+            <figure class="card-s__media"><div class="device device--browser"><div class="device__bar"><i></i><i></i><i></i></div><img loading="lazy" src="assets/img/d-addtenant.jpg" alt="Add tenant wizard showing vacant beds to choose from" width="1440" height="900" /></div></figure>
+          </article>
+
+          <article class="card-s card-s--mint" style="--i:4">
+            <div class="card-s__copy">
+              <span class="tag"><svg class="ico"><use href="#i-exit"/></svg> Notice and move-out</span>
+              <h3>Settle a move-out without the argument.</h3>
+              <p>Record notice and StayWise checks it against your notice period. At move-out, tick the checklist, add deductions, and the refund from the deposit is worked out for you.</p>
+              <ul class="checks">
+                <li>Deposits kept apart from rent income</li>
+                <li>Checklist for keys, room photos and furniture</li>
+                <li>Clear refund amount, line by line</li>
+              </ul>
+            </div>
+            <figure class="card-s__media"><div class="device device--browser"><div class="device__bar"><i></i><i></i><i></i></div><img loading="lazy" src="assets/img/d-moveout.jpg" alt="Move-out settlement with a checklist, deductions and the refund to the tenant" width="1440" height="900" /></div></figure>
+          </article>
+
+          <article class="card-s card-s--dark" style="--i:5">
+            <div class="card-s__copy">
+              <span class="tag"><svg class="ico"><use href="#i-wrench"/></svg> Complaints and notices</span>
+              <h3>Nothing said once and forgotten.</h3>
+              <p>Tenants raise a request from their phone. Each one has a status, an owner and a history, and shows how many days it has been open. Notices reach every tenant in the PG as a notification.</p>
+              <ul class="checks">
+                <li>Open, in progress and resolved</li>
+                <li>Pin important notices to the top</li>
+                <li>Tenants see updates as they happen</li>
+              </ul>
+            </div>
+            <figure class="card-s__media"><div class="device device--browser"><div class="device__bar"><i></i><i></i><i></i></div><img loading="lazy" src="assets/img/d-complaints.jpg" alt="Complaints list with status and how many days each has been open" width="1440" height="900" /></div></figure>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HORIZONTAL DAY TIMELINE ============ -->
+    <section class="day" id="day" data-hscroll>
+      <div class="day__sticky">
+        <div class="wrap day__head">
+          <p class="eyebrow eyebrow--light">How it works</p>
+          <h2>A day at your PG, <span class="muted-light">with StayWise.</span></h2>
+        </div>
+        <div class="day__track" data-hscroll-track>
+          <article class="slot">
+            <span class="slot__time"><svg class="ico"><use href="#i-sun"/></svg> 7:00 am</span>
+            <h3>Rent is already due.</h3>
+            <p>This month's rent was created for every tenant, once. Nobody had to write it in a register.</p>
+            <span class="slot__chip">Rent, December · ₹9,500 · Due 5 Dec</span>
+          </article>
+          <article class="slot">
+            <span class="slot__time"><svg class="ico"><use href="#i-qr"/></svg> 9:30 am</span>
+            <h3>A tenant pays by UPI.</h3>
+            <p>They scan your QR, pay your bank account and enter the reference number. It shows as waiting for you.</p>
+            <span class="slot__chip slot__chip--amber">UPI to confirm</span>
+          </article>
+          <article class="slot">
+            <span class="slot__time"><svg class="ico"><use href="#i-check"/></svg> 11:00 am</span>
+            <h3>You confirm it.</h3>
+            <p>You check your bank and tap Confirm. The receipt is made, the due is cleared, and the tenant is told.</p>
+            <span class="slot__chip slot__chip--green">Receipt SR-0354 · Paid</span>
+          </article>
+          <article class="slot">
+            <span class="slot__time"><svg class="ico"><use href="#i-key"/></svg> 2:00 pm</span>
+            <h3>A new tenant moves in.</h3>
+            <p>Your manager picks the vacant bed and adds them. The bed map updates and their first month is charged by days.</p>
+            <span class="slot__chip">Room 104 · Bed C · Occupied</span>
+          </article>
+          <article class="slot">
+            <span class="slot__time"><svg class="ico"><use href="#i-wrench"/></svg> 6:00 pm</span>
+            <h3>The geyser gets fixed.</h3>
+            <p>The complaint raised this morning is marked resolved, and the tenant sees it on their phone.</p>
+            <span class="slot__chip slot__chip--green">Resolved</span>
+          </article>
+          <article class="slot">
+            <span class="slot__time"><svg class="ico"><use href="#i-moon"/></svg> 9:00 pm</span>
+            <h3>Cash comes to you.</h3>
+            <p>Your manager records the day's cash handover. You confirm it, and the cash they hold drops to zero.</p>
+            <span class="slot__chip">Cash with manager · ₹0</span>
+          </article>
+        </div>
+        <div class="wrap day__bar"><span data-hscroll-bar></span></div>
+      </div>
+    </section>
+
+    <!-- ============ MONEY FLOW ============ -->
+    <section class="flow">
+      <div class="wrap flow__grid">
+        <div>
+          <p class="eyebrow reveal">Your money, your account</p>
+          <h2 class="reveal">Rent goes straight to you.<br /><span class="muted">Always.</span></h2>
+          <p class="lead reveal">StayWise is not a payment gateway and never holds tenants' rent. UPI goes from the tenant's bank to yours. Cash is tracked from the tenant, to the manager, to you.</p>
+          <div class="stats">
+            <div class="stat reveal"><b><span data-count="0">0</span>%</b><span>commission on rent</span></div>
+            <div class="stat reveal" style="--d:.1s"><b><span data-count="100">0</span>%</b><span>of UPI rent to your account</span></div>
+            <div class="stat reveal" style="--d:.2s"><b>₹<span data-count="0">0</span></b><span>to start, free at launch</span></div>
+          </div>
+        </div>
+        <div class="flow__diagram reveal" aria-hidden="true">
+          <svg viewBox="0 0 420 360" class="flow__svg">
+            <path class="flow__line" d="M118 58 C 230 58, 230 144, 302 144" />
+            <path class="flow__line" d="M118 238 L 159 238" />
+            <path class="flow__line flow__line--b" d="M261 238 C 330 238, 353 226, 353 186" />
+          </svg>
+          <div class="node node--tenant" style="left:4%;top:16%"><svg class="ico"><use href="#i-phone"/></svg><b>Tenant</b><small>Pays by UPI</small></div>
+          <div class="node node--tenant" style="left:4%;top:66%"><svg class="ico"><use href="#i-rupee"/></svg><b>Tenant</b><small>Pays in cash</small></div>
+          <div class="node node--mgr" style="left:38%;top:66%"><svg class="ico"><use href="#i-users"/></svg><b>Manager</b><small>Records + hands over</small></div>
+          <div class="node node--owner" style="left:72%;top:40%"><svg class="ico"><use href="#i-building"/></svg><b>You</b><small>Confirm and done</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ROLES ============ -->
+    <section class="roles" id="roles">
+      <div class="wrap">
+        <header class="section-head section-head--center">
+          <p class="eyebrow reveal">For your team</p>
+          <h2 class="reveal">One app. Three ways to see it.</h2>
+          <p class="lead reveal">Everyone gets their own login and sees only their own work, so each screen stays simple.</p>
+        </header>
+        <div class="roles__tabs reveal" role="tablist" aria-label="Choose a role">
+          <button role="tab" aria-selected="true" aria-controls="role-owner" id="tab-owner" data-role="owner">Owner</button>
+          <button role="tab" aria-selected="false" aria-controls="role-manager" id="tab-manager" data-role="manager" tabindex="-1">Manager</button>
+          <button role="tab" aria-selected="false" aria-controls="role-tenant" id="tab-tenant" data-role="tenant" tabindex="-1">Tenant</button>
+          <span class="roles__ink" aria-hidden="true"></span>
+        </div>
+        <div class="roles__panels">
+          <div class="role is-active" role="tabpanel" id="role-owner" aria-labelledby="tab-owner">
+            <div class="role__copy">
+              <h3>See all your PGs, money and staff in one place.</h3>
+              <ul class="checks">
+                <li>Today screen: rent collected, late rent, vacant beds, deposits held</li>
+                <li>Confirm UPI payments and cash handovers</li>
+                <li>Add PGs, rooms and beds; switch between PGs in one tap</li>
+                <li>Invite managers and choose what each one can do</li>
+              </ul>
+            </div>
+            <div class="role__shots">
+              <div class="device device--browser role__wide"><div class="device__bar"><i></i><i></i><i></i></div><img loading="lazy" src="assets/img/d-today.jpg" alt="The owner's Today screen with rent collected, late rent and what needs attention" width="1440" height="900" /></div>
+            </div>
+          </div>
+          <div class="role" role="tabpanel" id="role-manager" aria-labelledby="tab-manager" hidden>
+            <div class="role__copy">
+              <h3>Run the building from your phone.</h3>
+              <ul class="checks">
+                <li>Today's arrivals, move-outs and open complaints</li>
+                <li>Record cash and give a receipt on the spot</li>
+                <li>Move tenants in and out, update the bed map</li>
+                <li>Hand over cash and see what you still hold</li>
+              </ul>
+            </div>
+            <div class="role__shots role__shots--phones">
+              <div class="device device--phone"><img loading="lazy" src="assets/img/p-mtoday.jpg" alt="Manager Today screen on a phone" width="780" height="1688" /></div>
+              <div class="device device--phone"><img loading="lazy" src="assets/img/p-mmoney.jpg" alt="Manager Money screen with dues for the month" width="780" height="1688" /></div>
+              <div class="device device--phone"><img loading="lazy" src="assets/img/p-mbeds.jpg" alt="Manager bed map on a phone" width="780" height="1688" /></div>
+            </div>
+          </div>
+          <div class="role" role="tabpanel" id="role-tenant" aria-labelledby="tab-tenant" hidden>
+            <div class="role__copy">
+              <h3>Pay rent, get receipts, raise requests.</h3>
+              <ul class="checks">
+                <li>See what's due and pay by UPI in a few taps</li>
+                <li>Every receipt, kept forever</li>
+                <li>Raise a complaint and follow it to the end</li>
+                <li>Stay details, documents and house rules</li>
+              </ul>
+            </div>
+            <div class="role__shots role__shots--phones">
+              <div class="device device--phone"><img loading="lazy" src="assets/img/p-home.jpg" alt="Tenant home screen with rent due" width="780" height="1688" /></div>
+              <div class="device device--phone"><img loading="lazy" src="assets/img/p-payments.jpg" alt="Tenant payments and receipts" width="780" height="1688" /></div>
+              <div class="device device--phone"><img loading="lazy" src="assets/img/p-stay.jpg" alt="Tenant stay details and documents" width="780" height="1688" /></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ALL FEATURES GRID ============ -->
+    <section class="all">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow reveal">All features</p>
+          <h2 class="reveal">The full list.</h2>
+        </header>
+        <div class="grid" data-spotlight>
+          <div class="tile reveal"><svg class="ico"><use href="#i-sun"/></svg><h4>Today screen</h4><p>What needs you now: payments to confirm, late rent, arrivals, move-outs and complaints.</p></div>
+          <div class="tile reveal"><svg class="ico"><use href="#i-bed"/></svg><h4>Live bed map</h4><p>Every bed's status from real stays, with days vacant.</p></div>
+          <div class="tile reveal"><svg class="ico"><use href="#i-calendar"/></svg><h4>Automatic rent</h4><p>Monthly dues for every tenant, never created twice.</p></div>
+          <div class="tile reveal"><svg class="ico"><use href="#i-qr"/></svg><h4>UPI QR payments</h4><p>Paid to your account, counted only after you confirm.</p></div>
+          <div class="tile reveal"><svg class="ico"><use href="#i-receipt"/></svg><h4>Receipts</h4><p>Numbered in order for each PG and shared with the tenant.</p></div>
+          <div class="tile reveal"><svg class="ico"><use href="#i-rupee"/></svg><h4>Part and advance payments</h4><p>Payments clear the oldest due first.</p></div>
+          <div class="tile reveal"><svg class="ico"><use href="#i-swap"/></svg><h4>Manager cash</h4><p>Cash collected, handed over and still held, per PG.</p></div>
+          <div class="tile reveal"><svg class="ico"><use href="#i-lock"/></svg><h4>Deposits</h4><p>Kept apart from income, with the total you must return.</p></div>
+          <div class="tile reveal"><svg class="ico"><use href="#i-exit"/></svg><h4>Move-out settlement</h4><p>Checklist, deductions and refund, line by line.</p></div>
+          <div class="tile reveal"><svg class="ico"><use href="#i-history"/></svg><h4>Notice period</h4><p>Notice is checked against your PG's rule.</p></div>
+          <div class="tile reveal"><svg class="ico"><use href="#i-users"/></svg><h4>Tenant profiles</h4><p>Stay, rent history, payments and contact in one place.</p></div>
+          <div class="tile reveal"><svg class="ico"><use href="#i-file"/></svg><h4>Documents</h4><p>ID proof, photo, agreement and police verification.</p></div>
+          <div class="tile reveal"><svg class="ico"><use href="#i-wrench"/></svg><h4>Complaints</h4><p>Status, history and days open for every request.</p></div>
+          <div class="tile reveal"><svg class="ico"><use href="#i-megaphone"/></svg><h4>Notices</h4><p>Post to every tenant in a PG, and pin what matters.</p></div>
+          <div class="tile reveal"><svg class="ico"><use href="#i-bell"/></svg><h4>Notifications</h4><p>Payments, requests and approvals as they happen.</p></div>
+          <div class="tile reveal"><svg class="ico"><use href="#i-building"/></svg><h4>Many PGs</h4><p>One owner account, every property, one switcher.</p></div>
+          <div class="tile reveal"><svg class="ico"><use href="#i-key"/></svg><h4>Staff permissions</h4><p>Personal invitations and per-PG permissions.</p></div>
+          <div class="tile reveal"><svg class="ico"><use href="#i-globe"/></svg><h4>Phone and computer</h4><p>Android, iPhone and the web, from one account.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRUST ============ -->
+    <section class="trust">
+      <div class="wrap">
+        <header class="section-head section-head--center">
+          <p class="eyebrow eyebrow--light reveal">Built on firm rules</p>
+          <h2 class="reveal">Honest records, by design.</h2>
+        </header>
+        <div class="trust__grid">
+          <div class="tcard reveal"><svg class="ico"><use href="#i-history"/></svg><h4>Money is never rewritten</h4><p>A confirmed payment can't be edited or deleted. A mistake is fixed with a visible reversal.</p></div>
+          <div class="tcard reveal" style="--d:.08s"><svg class="ico"><use href="#i-shield"/></svg><h4>Each person, their own login</h4><p>No shared passwords. Important actions record who did them and when.</p></div>
+          <div class="tcard reveal" style="--d:.16s"><svg class="ico"><use href="#i-building"/></svg><h4>Records stay with the PG</h4><p>When a manager leaves, the history stays with you, not with them.</p></div>
+          <div class="tcard reveal" style="--d:.24s"><svg class="ico"><use href="#i-lock"/></svg><h4>Private documents</h4><p>Tenant documents are seen only by the owner and permitted managers. Data is encrypted in transit and at rest.</p></div>
+          <div class="tcard reveal" style="--d:.32s"><svg class="ico"><use href="#i-download"/></svg><h4>Your data, always yours</h4><p>Owners can always export their data, on every plan.</p></div>
+          <div class="tcard reveal" style="--d:.4s"><svg class="ico"><use href="#i-globe"/></svg><h4>Hosted in India</h4><p>Data is stored in the Mumbai region.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PLATFORMS ============ -->
+    <section class="platforms">
+      <div class="wrap platforms__grid">
+        <div>
+          <p class="eyebrow reveal">Works everywhere</p>
+          <h2 class="reveal">On the phone in your pocket.<br /><span class="muted">And the computer on your desk.</span></h2>
+          <p class="lead reveal">The same account works on Android, iPhone and any web browser. Managers use their phones on the floor; owners get the full picture on a big screen.</p>
+          <div class="chips reveal">
+            <span><svg class="ico"><use href="#i-android"/></svg> Android</span>
+            <span><svg class="ico"><use href="#i-apple"/></svg> iPhone</span>
+            <span><svg class="ico"><use href="#i-globe"/></svg> Web</span>
+          </div>
+        </div>
+        <div class="platforms__art" data-zoom>
+          <div class="device device--browser"><div class="device__bar"><i></i><i></i><i></i></div><img loading="lazy" src="assets/img/d-notices.jpg" alt="Notices screen on a computer" width="1440" height="900" /></div>
+          <div class="device device--phone platforms__phone" data-parallax="-0.1"><img loading="lazy" src="assets/img/p-mbeds.jpg" alt="Bed map on a phone" width="780" height="1688" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRICING ============ -->
+    <section class="pricing" id="pricing">
+      <div class="wrap">
+        <header class="section-head section-head--center">
+          <p class="eyebrow reveal">Pricing</p>
+          <h2 class="reveal">Free at launch.</h2>
+          <p class="lead reveal">Every owner who joins at launch gets the full app on the Free plan.</p>
+        </header>
+        <div class="price reveal">
+          <div class="price__main">
+            <span class="price__badge">Launch plan</span>
+            <h3>Free</h3>
+            <p class="price__amt"><b>₹0</b> <span>during launch</span></p>
+            <a class="btn btn--primary btn--lg" href="#contact">Get early access <svg class="ico"><use href="#i-arrow"/></svg></a>
+          </div>
+          <ul class="checks price__list">
+            <li>All core features: beds, rent, UPI, cash, deposits, move-out</li>
+            <li>Complaints, notices and notifications</li>
+            <li>Owner, manager and tenant apps</li>
+            <li>Many PGs in one account</li>
+            <li>No commission on rent, ever</li>
+            <li>Export your data at any time</li>
+          </ul>
+        </div>
+        <p class="price__note reveal">Paid plans may come later. When they do, the price will be based on the number of active beds, it will never be a cut of your rent, and you'll be told before anything changes. Tenants never pay for StayWise.</p>
+      </div>
+    </section>
+
+    <!-- ============ COMING NEXT ============ -->
+    <section class="next">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow reveal">Coming next</p>
+          <h2 class="reveal">Turn on only what your PG needs.</h2>
+          <p class="lead reveal">Optional features you'll be able to switch on for each PG. Turning one off never deletes its data.</p>
+        </header>
+        <div class="next__row">
+          <div class="ncard reveal"><svg class="ico"><use href="#i-bolt"/></svg><h4>Electricity</h4><p>Meter readings with a photo, the rate, and each person's share.</p></div>
+          <div class="ncard reveal" style="--d:.06s"><svg class="ico"><use href="#i-food"/></svg><h4>Food menu</h4><p>Weekly menu and meal counts.</p></div>
+          <div class="ncard reveal" style="--d:.12s"><svg class="ico"><use href="#i-clipboard"/></svg><h4>Visitor register</h4><p>Who came in, to see whom, and when.</p></div>
+          <div class="ncard reveal" style="--d:.18s"><svg class="ico"><use href="#i-chart"/></svg><h4>Expenses and reports</h4><p>Spending from cash, and exports for your accountant.</p></div>
+          <div class="ncard reveal" style="--d:.24s"><svg class="ico"><use href="#i-store"/></svg><h4>Vacancy page</h4><p>A public page for your vacant beds, with enquiries.</p></div>
+          <div class="ncard reveal" style="--d:.3s"><svg class="ico"><use href="#i-transfer"/></svg><h4>Transfers</h4><p>Move a tenant between your PGs, deposit and all.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="faq" id="faq">
+      <div class="wrap faq__grid">
+        <header class="section-head">
+          <p class="eyebrow reveal">Questions</p>
+          <h2 class="reveal">Good to know.</h2>
+          <p class="lead reveal">Something else on your mind? <a href="#contact">Ask us</a>.</p>
+        </header>
+        <div class="faq__list">
+          <details class="reveal"><summary>Does StayWise collect rent on my behalf?</summary><div><p>No. Tenants pay by UPI straight to your bank account, or in cash to you or your manager. StayWise records the payment; it never holds the money.</p></div></details>
+          <details class="reveal"><summary>How do I know a UPI payment really arrived?</summary><div><p>A tenant's UPI payment shows as "waiting to confirm" until you, or a manager who can see your bank account, check it and confirm. Only then is the receipt made and the due cleared. The same reference number can't be used twice.</p></div></details>
+          <details class="reveal"><summary>Can my manager see everything?</summary><div><p>Only what you allow. Each manager has their own login, and you choose per PG whether they can collect rent, admit tenants or export data.</p></div></details>
+          <details class="reveal"><summary>I have more than one PG. Is that a problem?</summary><div><p>Not at all. One owner account holds every PG. Switch between them, or see them all together, in one tap.</p></div></details>
+          <details class="reveal"><summary>Do my tenants have to install the app?</summary><div><p>It helps, because they can pay, get receipts and raise requests themselves. But you can still record their payments and they'll get receipts either way.</p></div></details>
+          <details class="reveal"><summary>What does it cost?</summary><div><p>It's free at launch. If paid plans arrive later, they'll be priced by active beds, never as a cut of rent, and you'll hear before anything changes.</p></div></details>
+          <details class="reveal"><summary>When can I start?</summary><div><p>We're onboarding the first PGs now. Fill in the form below and we'll get in touch to set you up.</p></div></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact">
+      <div class="contact__glow" aria-hidden="true"></div>
+      <div class="wrap contact__grid">
+        <div class="contact__copy">
+          <p class="eyebrow eyebrow--light reveal">Get early access</p>
+          <h2 class="reveal">Let's set up your PG.</h2>
+          <p class="lead reveal">Tell us a little about your property. We'll get back to you to show you the app and set up your beds and tenants.</p>
+          <ul class="contact__points reveal">
+            <li><svg class="ico"><use href="#i-check"/></svg> Free at launch, no card needed</li>
+            <li><svg class="ico"><use href="#i-check"/></svg> We help you move your tenants in</li>
+            <li><svg class="ico"><use href="#i-check"/></svg> Works for one PG or many</li>
+          </ul>
+        </div>
+
+        <form class="form reveal" data-form novalidate>
+          <input type="hidden" name="subject" value="New StayWise enquiry from the website" />
+          <input type="hidden" name="from_name" value="StayWise website" />
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+          <div class="form__row">
+            <label class="field"><span>Your name</span><input name="name" autocomplete="name" required maxlength="80" /><em class="field__err">Please enter your name.</em></label>
+            <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+91" maxlength="20" /><em class="field__err">Please enter a valid phone number.</em></label>
+          </div>
+          <label class="field"><span>Email <small>(optional)</small></span><input name="email" type="email" autocomplete="email" maxlength="120" /><em class="field__err">Please enter a valid email, or leave it empty.</em></label>
+
+          <fieldset class="field">
+            <legend>I am</legend>
+            <div class="seg">
+              <label><input type="radio" name="role" value="PG owner" checked /><span>PG owner</span></label>
+              <label><input type="radio" name="role" value="PG manager" /><span>Manager</span></label>
+              <label><input type="radio" name="role" value="Other" /><span>Other</span></label>
+            </div>
+          </fieldset>
+
+          <div class="form__row">
+            <label class="field"><span>Number of beds</span>
+              <select name="beds">
+                <option value="">Choose</option>
+                <option>Under 20</option><option>20 to 50</option><option>50 to 100</option><option>100 to 250</option><option>More than 250</option>
+              </select>
+            </label>
+            <label class="field"><span>City</span><input name="city" autocomplete="address-level2" maxlength="60" /></label>
+          </div>
+          <label class="field"><span>Message <small>(optional)</small></span><textarea name="message" rows="4" maxlength="2000" placeholder="How many PGs, how you collect rent today, anything you'd like to know"></textarea></label>
+
+          <button class="btn btn--accent btn--lg btn--block" type="submit" data-submit>
+            <span class="btn__label">Send</span> <svg class="ico"><use href="#i-send"/></svg>
+          </button>
+          <p class="form__status" role="status" aria-live="polite" data-status></p>
+          <p class="form__fine">We use your details only to reply to you.</p>
+          <div class="form__done" tabindex="-1" data-done>
+            <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+            <h3>Thanks, we've got it.</h3>
+            <p>We'll get back to you soon to set up your PG.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__top">
+      <div>
+        <a class="brand brand--light" href="#top"><img src="assets/favicon.svg" alt="" width="34" height="34" /><span>Stay<b>Wise</b></span></a>
+        <p class="footer__tag">PG management for owners, managers and tenants in India.</p>
+      </div>
+      <nav class="footer__links" aria-label="Footer">
+        <div><h5>Product</h5><a href="#features">Features</a><a href="#day">How it works</a><a href="#roles">For your team</a><a href="#pricing">Pricing</a></div>
+        <div><h5>Help</h5><a href="#faq">Questions</a><a href="#contact">Contact</a></div>
+      </nav>
+    </div>
+    <div class="footer__word" aria-hidden="true">StayWise</div>
+    <div class="wrap footer__base"><span>© <span data-year>2026</span> StayWise</span><span>Screens show sample data.</span></div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
