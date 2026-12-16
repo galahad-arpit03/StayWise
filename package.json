@@ -1,0 +1,21 @@
+{
+  "name": "staywise",
+  "private": true,
+  "description": "StayWise: PG management app for owners, managers and tenants",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "api": "npm run start:dev -w @staywise/api",
+    "mobile": "npm run start -w @staywise/mobile",
+    "web": "npm run web -w @staywise/mobile",
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose down",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  }
+}

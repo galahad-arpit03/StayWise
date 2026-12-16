@@ -1,0 +1,15 @@
+# Local development database only. Not for production.
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: staywise
+      POSTGRES_PASSWORD: staywise
+      POSTGRES_DB: staywise
+      TZ: Asia/Kolkata
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+volumes:
+  db-data:
