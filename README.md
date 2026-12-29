@@ -78,6 +78,7 @@ To change the database: edit `apps/api/src/db/schema.ts`, run `npm run db:genera
 
 - Preview locally: `python3 -m http.server 8000 -d website`, then open http://localhost:8000.
 - Contact form: uses [Web3Forms](https://web3forms.com). Put the access key in `WEB3FORMS_KEY` at the top of `website/js/main.js`.
+- Web app: `npm run web:build` builds the app into `website/app/`, live at https://galahad-arpit03.github.io/StayWise/app/. Run it after changing the app, commit the result, then publish.
 - Publish: `git subtree push --prefix website origin gh-pages`. GitHub Pages serves the `gh-pages` branch.
 - Download buttons open `releases/latest` on GitHub, so they always show the newest release. Attach the Android `.apk` to each release, and don't mark it as a pre-release or draft.
 - Screenshots in `website/assets/img/` come from the app with its sample data.
