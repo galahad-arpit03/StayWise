@@ -339,8 +339,6 @@ section > * { max-width: var(--max); margin-inline: auto; }
 /* ================= PLATFORMS ================= */
 .plat { overflow: hidden; }
 .plat__grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
-.plat__list { margin-top: 32px; font: 400 2rem/1 var(--serif); color: var(--ink); }
-.plat__list span { color: var(--brand); margin: 0 6px; }
 .plat__art { position: relative; padding-bottom: 56px; transform: scale(var(--z, .88)); transform-origin: 50% 70%; will-change: transform; }
 .plat__phone { position: absolute; width: 28%; right: -3%; bottom: 0; }
 @media (max-width: 900px) { .plat__grid { grid-template-columns: 1fr; } .plat__phone { right: 0; } }
@@ -433,7 +431,10 @@ section > * { max-width: var(--max); margin-inline: auto; }
 .cta__in { display: grid; justify-items: center; }
 .cta h2 { color: var(--cream); font-size: clamp(2.8rem, 6.4vw, 5.6rem); }
 .cta .lead { color: rgb(244 239 230 / .66); max-width: 48ch; margin: 22px auto 0; }
-.cta .btn { margin-top: 36px; }
+.cta__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 36px; }
+.cta__steps { max-width: none; width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 72px; padding-top: 36px; border-top: 1px solid var(--line-light); text-align: left; }
+@media (max-width: 800px) { .cta__steps { grid-template-columns: 1fr; gap: 22px; margin-top: 48px; } }
+.plat__btn { margin-top: 32px; }
 @media (max-width: 560px) { .form__row { grid-template-columns: 1fr; } }
 
 /* ================= FOOTER ================= */

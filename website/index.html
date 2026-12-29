@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>StayWise: the calm way to run a PG</title>
-  <meta name="description" content="StayWise runs your PG: a live bed map, monthly rent, UPI paid straight to you, cash tracked from manager to owner, move-out settlement, complaints and notices. Free at launch." />
+  <meta name="description" content="StayWise runs your PG: a live bed map, monthly rent, UPI paid straight to you, cash tracked from manager to owner, move-out settlement, complaints and notices. Download the Android app." />
   <meta name="theme-color" content="#06211D" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <meta property="og:title" content="StayWise: the calm way to run a PG" />
@@ -30,8 +30,9 @@
         <a href="#day">How it works</a>
         <a href="#roles">For your team</a>
         <a href="#faq">Questions</a>
+        <a href="contact.html">Contact</a>
       </nav>
-      <a class="btn btn--light btn--sm nav__cta" href="contact.html">Get early access</a>
+      <a class="btn btn--light btn--sm nav__cta" href="https://github.com/galahad-arpit03/StayWise/releases/latest">Download app</a>
       <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" data-menu-toggle><span></span><span></span></button>
     </div>
     <div class="nav__sheet" data-menu>
@@ -39,7 +40,8 @@
       <a href="#day">How it works</a>
       <a href="#roles">For your team</a>
       <a href="#faq">Questions</a>
-      <a class="btn btn--dark" href="contact.html">Get early access</a>
+      <a href="contact.html">Contact</a>
+      <a class="btn btn--dark" href="https://github.com/galahad-arpit03/StayWise/releases/latest">Download app</a>
     </div>
   </header>
 
@@ -51,10 +53,10 @@
           <h1 class="hero__title" data-split>The calm way<br /> to run a PG.</h1>
           <p class="hero__lead fade" style="--d:.5s">Every bed, every rupee and every request in one app for you, your managers and your tenants. Rent goes straight to your account. StayWise never touches it.</p>
           <div class="hero__ctas fade" style="--d:.65s">
-            <a class="btn btn--light btn--lg" href="contact.html">Get early access <span class="arr" aria-hidden="true">→</span></a>
+            <a class="btn btn--light btn--lg" href="https://github.com/galahad-arpit03/StayWise/releases/latest">Download app <span class="arr" aria-hidden="true">→</span></a>
             <a class="btn btn--line btn--lg" href="#features">See the app</a>
           </div>
-          <p class="hero__note fade" style="--d:.8s">Free at launch. Android, iPhone and web.</p>
+          <p class="hero__note fade" style="--d:.8s">Free for Android. iPhone comes later.</p>
         </div>
         <div class="hero__art">
 <svg class="bld" viewBox="0 0 620 640" role="img" aria-label="Illustration of a three-storey PG building at dusk. Each window is a bed: lit windows are occupied, a dark window is vacant, an amber one is on notice.">
@@ -232,7 +234,7 @@
             <ul class="rules">
               <li>First month charged by days stayed</li>
               <li>A UPI reference number can't be used twice</li>
-              <li>Paid, part-paid and late at a glance</li>
+              <li>Extra money is kept as credit for the next rent</li>
             </ul>
           </div>
           <figure class="sc__shot"><img loading="lazy" src="assets/img/d-confirm.jpg" alt="UPI payments waiting for the owner to confirm, each with its reference number" width="1440" height="900" /></figure>
@@ -244,7 +246,7 @@
             <h3>Know exactly how much cash your manager holds.</h3>
             <p>Every cash payment records who collected it, and the tenant gets a receipt at once. A handover counts only after you confirm it.</p>
             <ul class="rules">
-              <li>Cash with each manager, for each PG</li>
+              <li>Managers can't hand over more than they hold</li>
               <li>Numbered receipts, never reused</li>
               <li>Confirmed payments can't be edited or deleted</li>
             </ul>
@@ -274,7 +276,7 @@
             <ul class="rules">
               <li>Deposits kept apart from rent income</li>
               <li>Checklist for keys, photos and furniture</li>
-              <li>Clear refund, line by line</li>
+              <li>Anything above the deposit stays as a due</li>
             </ul>
           </div>
           <figure class="sc__shot"><img loading="lazy" src="assets/img/d-moveout.jpg" alt="Move-out settlement with a checklist, deductions and the refund" width="1440" height="900" /></figure>
@@ -349,7 +351,7 @@
     <section class="roles" id="roles">
       <header class="head head--center">
         <h2 class="rv">One app. Three ways to see it.</h2>
-        <p class="lead rv">Everyone has their own login and sees only their own work, so every screen stays simple.</p>
+        <p class="lead rv">Owners, managers and tenants each get their own screens, and tenants see only their own rent and requests.</p>
       </header>
       <div class="tabs rv" role="tablist" aria-label="Choose a role">
         <button role="tab" aria-selected="true" aria-controls="role-owner" id="tab-owner" data-role>Owner</button>
@@ -364,7 +366,7 @@
             <li>Rent collected, late rent, vacant beds and deposits held</li>
             <li>Confirm UPI payments and cash handovers</li>
             <li>Add PGs, rooms and beds; switch PGs in one tap</li>
-            <li>Invite managers and choose what each can do</li>
+            <li>Invite managers for one PG or all of them</li>
           </ul>
         </div>
         <div class="role__shots"><div class="dev dev--laptop"><div class="dev__bar"><i></i><i></i><i></i></div><img loading="lazy" src="assets/img/d-notices.jpg" alt="The owner's notices screen" width="1440" height="900" /></div></div>
@@ -415,19 +417,22 @@
         <div class="rv"><dt>Automatic rent</dt><dd>Monthly dues for every tenant, never created twice.</dd></div>
         <div class="rv"><dt>UPI QR payments</dt><dd>Paid to your account, counted only after you confirm.</dd></div>
         <div class="rv"><dt>Receipts</dt><dd>Numbered in order for each PG and shared with the tenant.</dd></div>
-        <div class="rv"><dt>Part and advance payments</dt><dd>Payments clear the oldest due first.</dd></div>
+        <div class="rv"><dt>Part payments</dt><dd>Pay some now and the rest later. The oldest due is cleared first.</dd></div>
+        <div class="rv"><dt>Advance credit</dt><dd>Extra money pays the next rent, or is returned at move-out.</dd></div>
         <div class="rv"><dt>Manager cash</dt><dd>Collected, handed over and still held, for each PG.</dd></div>
         <div class="rv"><dt>Deposits</dt><dd>Kept apart from income, with the total you must return.</dd></div>
-        <div class="rv"><dt>Move-out settlement</dt><dd>Checklist, deductions and refund, line by line.</dd></div>
+        <div class="rv"><dt>Move-out settlement</dt><dd>Checklist, deductions and refund, line by line. Anything still owed stays as a due.</dd></div>
         <div class="rv"><dt>Notice period</dt><dd>Notice is checked against your PG's rule.</dd></div>
         <div class="rv"><dt>Tenant profiles</dt><dd>Stay, rent history, payments and contact in one place.</dd></div>
-        <div class="rv"><dt>Documents</dt><dd>ID proof, photo, agreement and police verification.</dd></div>
+        <div class="rv"><dt>Document checklist</dt><dd>Track ID proof, photo, agreement and police verification for each tenant.</dd></div>
         <div class="rv"><dt>Complaints</dt><dd>Status, history and days open for every request.</dd></div>
         <div class="rv"><dt>Notices</dt><dd>Post to every tenant in a PG, and pin what matters.</dd></div>
         <div class="rv"><dt>Notifications</dt><dd>Payments, requests and approvals as they happen.</dd></div>
         <div class="rv"><dt>Many PGs</dt><dd>One owner account, every property, one switcher.</dd></div>
-        <div class="rv"><dt>Staff permissions</dt><dd>Personal invitations and permissions for each PG.</dd></div>
-        <div class="rv"><dt>Phone and computer</dt><dd>Android, iPhone and the web, from one account.</dd></div>
+        <div class="rv"><dt>Managers</dt><dd>Invite a manager for one PG or all of them. Owner-only screens stay with you.</dd></div>
+        <div class="rv"><dt>Reserve a bed</dt><dd>Book a bed for a future date, then check the tenant in when they arrive.</dd></div>
+        <div class="rv"><dt>Quick PG setup</dt><dd>Add whole floors of rooms and beds in one go.</dd></div>
+        <div class="rv"><dt>Phone and tablet</dt><dd>Screens that fit a small phone and make use of a bigger one.</dd></div>
       </dl>
     </section>
 
@@ -438,11 +443,11 @@
         <p class="lead rv">The rules StayWise is built on, so the numbers can be trusted.</p>
       </header>
       <dl class="tr">
-        <div class="rv"><dt>Money is never rewritten</dt><dd>A confirmed payment can't be edited or deleted. A mistake is fixed with a visible reversal.</dd></div>
-        <div class="rv"><dt>Each person, their own login</dt><dd>No shared passwords. Important actions record who did them and when.</dd></div>
+        <div class="rv"><dt>Money is never rewritten</dt><dd>A confirmed payment can't be edited or deleted, so the history stays as it happened.</dd></div>
+        <div class="rv"><dt>Every payment has a name on it</dt><dd>Each receipt shows who collected the cash or confirmed the UPI payment.</dd></div>
         <div class="rv"><dt>Records stay with the PG</dt><dd>When a manager leaves, the history stays with you.</dd></div>
-        <div class="rv"><dt>Private documents</dt><dd>Tenant documents are seen only by the owner and permitted managers.</dd></div>
-        <div class="rv"><dt>Your data stays yours</dt><dd>Owners can export their data at any time, on every plan.</dd></div>
+        <div class="rv"><dt>Tenants see only their own</dt><dd>Rent, receipts and requests stay between a tenant and their PG.</dd></div>
+        <div class="rv"><dt>No limit is hidden</dt><dd>If a handover is more than the cash held, or a UPI number is used twice, the app says so.</dd></div>
         <div class="rv"><dt>Built to be hosted in India</dt><dd>Data will be stored in the Mumbai region, encrypted in transit and at rest.</dd></div>
       </dl>
     </section>
@@ -451,9 +456,9 @@
     <section class="plat">
       <div class="plat__grid">
         <div>
-          <h2 class="rv">In your pocket, and on your desk.</h2>
-          <p class="lead rv">One account works on Android, iPhone and any web browser. Managers use their phones on the floor; owners see the whole picture on a big screen.</p>
-          <p class="plat__list rv">Android <span>·</span> iPhone <span>·</span> Web</p>
+          <h2 class="rv">In your pocket, on every round.</h2>
+          <p class="lead rv">StayWise is an Android app today. Managers use it on the floor, owners check the whole picture from anywhere. iPhone and web versions come later.</p>
+          <a class="btn btn--dark btn--lg plat__btn rv" href="https://github.com/galahad-arpit03/StayWise/releases/latest">Download app <span class="arr" aria-hidden="true">→</span></a>
         </div>
         <div class="plat__art" data-zoom>
           <div class="dev dev--laptop"><div class="dev__bar"><i></i><i></i><i></i></div><img loading="lazy" src="assets/img/d-beds.jpg" alt="Bed map on a computer" width="1440" height="900" /></div>
@@ -466,15 +471,18 @@
     <section class="next">
       <header class="head head--split">
         <h2 class="rv">Coming next.</h2>
-        <p class="lead rv">Optional features you'll switch on for each PG. Turning one off never deletes its data.</p>
+        <p class="lead rv">What we plan to build after this release.</p>
       </header>
       <dl class="idx idx--soon">
+        <div class="rv"><dt>iPhone and web</dt><dd>The same app on iPhone and in the browser.</dd></div>
+        <div class="rv"><dt>Hindi</dt><dd>Every screen in Hindi as well as English.</dd></div>
+        <div class="rv"><dt>Manager permissions</dt><dd>Choose who can collect rent, admit tenants or export data.</dd></div>
         <div class="rv"><dt>Electricity</dt><dd>Meter readings with a photo, the rate, and each person's share.</dd></div>
         <div class="rv"><dt>Food menu</dt><dd>Weekly menu and meal counts.</dd></div>
+        <div class="rv"><dt>Transfers</dt><dd>Move a tenant between your PGs, deposit and all.</dd></div>
         <div class="rv"><dt>Visitor register</dt><dd>Who came in, to see whom, and when.</dd></div>
         <div class="rv"><dt>Expenses and reports</dt><dd>Spending from cash, and exports for your accountant.</dd></div>
         <div class="rv"><dt>Vacancy page</dt><dd>A public page for your vacant beds, with enquiries.</dd></div>
-        <div class="rv"><dt>Transfers</dt><dd>Move a tenant between your PGs, deposit and all.</dd></div>
       </dl>
     </section>
 
@@ -488,21 +496,31 @@
         <div class="faq__list">
           <details class="rv"><summary>Does StayWise collect rent on my behalf?</summary><div><p>No. Tenants pay by UPI straight to your bank account, or in cash to you or your manager. StayWise records the payment; it never holds the money.</p></div></details>
           <details class="rv"><summary>How do I know a UPI payment really arrived?</summary><div><p>A tenant's UPI payment waits until you, or a manager who can see your bank account, check it and confirm. Only then is the receipt made and the due cleared. The same reference number can't be used twice.</p></div></details>
-          <details class="rv"><summary>Can my manager see everything?</summary><div><p>Only what you allow. Each manager has their own login, and you choose for each PG whether they can collect rent, admit tenants or export data.</p></div></details>
+          <details class="rv"><summary>Can my manager see everything?</summary><div><p>No. You choose which PGs each manager works on. Adding PGs, inviting managers and the deposits list are for owners only.</p></div></details>
           <details class="rv"><summary>I have more than one PG. Is that a problem?</summary><div><p>Not at all. One owner account holds every PG. Switch between them, or see them all together, in one tap.</p></div></details>
           <details class="rv"><summary>Do my tenants have to install the app?</summary><div><p>It helps, because they can pay, get receipts and raise requests themselves. But you can still record their payments, and they get receipts either way.</p></div></details>
           <details class="rv"><summary>What does it cost?</summary><div><p>It's free at launch. If paid plans come later, they'll be priced by active beds, never as a share of rent, and you'll hear before anything changes.</p></div></details>
-          <details class="rv"><summary>When can I start?</summary><div><p>We're onboarding the first PGs now. Fill in the form below and we'll get in touch to set you up.</p></div></details>
+          <details class="rv"><summary>Can I run my real PG on it today?</summary><div><p>Not yet. This first release is a preview filled with sample data, so you can try every screen. What you enter is not saved to an online account and is not shared with other phones, so please keep your own records for now.</p></div></details>
+          <details class="rv"><summary>How do I install it?</summary><div><p>Open the release page on your Android phone, tap the file ending in .apk under Assets, then open it. Android may ask you to allow installs from your browser the first time.</p></div></details>
+          <details class="rv"><summary>When can I start?</summary><div><p>Now. <a href="https://github.com/galahad-arpit03/StayWise/releases/latest">Download the Android app</a> and open a sample account to look around. If you would like help with your PG, <a href="contact.html">send us a message</a>.</p></div></details>
         </div>
       </div>
     </section>
 
-    <!-- CONTACT BAND -->
-    <section class="cta">
+    <!-- DOWNLOAD BAND -->
+    <section class="cta" id="download">
       <div class="cta__in">
-        <h2 class="rv">Let's set up your PG.</h2>
-        <p class="lead rv">Tell us about your property and we'll show you the app and help you move your beds and tenants in.</p>
-        <a class="btn btn--light btn--lg rv" href="contact.html">Get in touch <span class="arr" aria-hidden="true">→</span></a>
+        <h2 class="rv">Get StayWise.</h2>
+        <p class="lead rv">Free for Android. This first release is a preview with sample data, so you can try every screen as an owner, a manager or a tenant.</p>
+        <div class="cta__btns rv">
+          <a class="btn btn--light btn--lg" href="https://github.com/galahad-arpit03/StayWise/releases/latest">Download app <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn--line btn--lg" href="contact.html">Contact us</a>
+        </div>
+        <ol class="steps cta__steps rv">
+          <li><b>Open the release page</b><span>The newest version is always at the top.</span></li>
+          <li><b>Tap the .apk file</b><span>It's in the list called Assets.</span></li>
+          <li><b>Install and look around</b><span>Pick a sample account to begin.</span></li>
+        </ol>
       </div>
     </section>
   </main>
@@ -514,7 +532,7 @@
         <p class="footer__tag">PG management for owners, managers and tenants in India.</p>
       </div>
       <nav class="footer__links" aria-label="Footer">
-        <div><h4>Product</h4><a href="#features">Features</a><a href="#day">How it works</a><a href="#roles">For your team</a></div>
+        <div><h4>Product</h4><a href="#features">Features</a><a href="#day">How it works</a><a href="#roles">For your team</a><a href="https://github.com/galahad-arpit03/StayWise/releases/latest">Download</a></div>
         <div><h4>Help</h4><a href="#faq">Questions</a><a href="contact.html">Contact</a></div>
         <div><h4>Legal</h4><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div>
       </nav>
