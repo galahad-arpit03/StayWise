@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Page not found: StayWise</title>
+  <meta name="robots" content="noindex" />
+  <script>
+    // GitHub Pages has no file for web app screens such as /app/beds, so send them to the app.
+    (function () {
+      var base = '/StayWise/app';
+      if (location.pathname.indexOf(base + '/') === 0) {
+        location.replace(base + '/?__p=' + encodeURIComponent(location.pathname.slice(base.length) + location.search));
+      }
+    })();
+  </script>
+  <link rel="icon" href="/StayWise/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/StayWise/css/styles.css" />
+</head>
+<body>
+  <main class="cta" style="min-height:100svh;display:grid;align-content:center">
+    <div class="cta__in">
+      <h1 class="contact__title">Page not found.</h1>
+      <p class="lead">This page doesn't exist, or it has moved.</p>
+      <a class="btn btn--light btn--lg" href="/StayWise/">Go to the home page</a>
+    </div>
+  </main>
+</body>
+</html>
