@@ -12,3 +12,5 @@ apps/mobile/ios/
 !.env.example
 .DS_Store
 *.tsbuildinfo
+# The published web app is committed, including fonts that sit in folders called build
+!website/app/**/build/

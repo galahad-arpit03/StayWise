@@ -13,6 +13,7 @@
     "api": "npm run start:dev -w @staywise/api",
     "mobile": "npm run start -w @staywise/mobile",
     "web": "npm run web -w @staywise/mobile",
+    "web:build": "node scripts/build-web.mjs",
     "db:up": "supabase start",
     "db:down": "supabase stop",
     "test": "npm run test --workspaces --if-present",

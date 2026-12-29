@@ -86,10 +86,11 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
         ))}
       </View>
 
-      <Modal visible={!!dialog} transparent animationType="fade" onRequestClose={() => close(false)} statusBarTranslucent>
-        <View style={styles.overlay}>
-          <Pressable style={StyleSheet.absoluteFill} onPress={() => close(false)} />
-          {dialog && (
+      {/* Mounted only while open: on the web the newest modal is on top, so this always covers an open sheet. */}
+      {dialog && (
+        <Modal visible transparent animationType="fade" onRequestClose={() => close(false)} statusBarTranslucent>
+          <View style={styles.overlay}>
+            <Pressable style={StyleSheet.absoluteFill} onPress={() => close(false)} />
             <View style={[styles.dialog, shadowLg]} accessibilityViewIsModal>
               <View style={[styles.dialogIcon, { backgroundColor: dialog.destructive ? colors.dangerSoft : colors.brandSoft }]}>
                 <Icon
@@ -114,9 +115,9 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
                 />
               </View>
             </View>
-          )}
-        </View>
-      </Modal>
+          </View>
+        </Modal>
+      )}
     </FeedbackContext.Provider>
   );
 }
