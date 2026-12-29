@@ -847,7 +847,7 @@ Every business record carries its owner account ID, and its PG ID where one appl
 |---|---|---|
 | People | `users`, `contacts`, `sessions` | Login, verified email or mobile, active devices |
 | Access | `assignments`, `assignment_permissions`, `invitations` | Role in each PG, changed permissions, unique links |
-| Property | `owner_accounts`, `pgs`, `rooms`, `beds`, `pg_settings` | Businesses, buildings and rules |
+| Property | `owner_accounts`, `pgs`, `rooms`, `beds`, `property_settings` | Businesses, buildings and rules |
 | Tenants | `tenant_profiles`, `join_requests`, `stays`, `documents`, `checklists` | Who lives where, and when |
 | Changes | `renewals`, `notices_to_leave`, `transfers`, `settlements` | Requests and approvals during a stay |
 | Money | `dues`, `payments`, `payment_allocations`, `ledger_entries`, `handovers` | What is owed, paid and held |
