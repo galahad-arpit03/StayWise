@@ -5,8 +5,8 @@ import { View } from 'react-native';
 
 import { Amount } from '@/components/domain';
 import { Avatar, Banner, Button, Card, Divider, EmptyState, Field, IconButton, KeyValue, Screen, Section, Text, useFeedback } from '@/components/ui';
-import { dueBalance, today } from '@/data/logic';
-import { useStore } from '@/data/store';
+import { creditForStay, dueBalance, today } from '@/data/logic';
+import { useSessionInfo, useStore } from '@/data/store';
 import type { SettlementLine } from '@/data/types';
 import { colors, space } from '@/theme';
 
@@ -15,9 +15,10 @@ const CHECKLIST = ['Keys returned', 'Room photos taken', 'Cupboard and furniture
 /** Move-out settlement (section 10.2): deposit minus deductions, shown line by line. */
 export default function MoveOut() {
   const { stayId } = useLocalSearchParams<{ stayId: string }>();
+  const info = useSessionInfo()!;
   const { db, actions } = useStore();
   const { confirm, toast } = useFeedback();
-  const stay = db.stays.find((s) => s.id === stayId);
+  const stay = db.stays.find((s) => s.id === stayId && info.staffPgIds.includes(s.pgId));
 
   const unpaid = useMemo(() => (stay ? db.dues.filter((d) => d.stayId === stay.id && dueBalance(d) > 0) : []), [db.dues, stay]);
   const [lines, setLines] = useState<{ label: string; amount: string }[]>(() =>
@@ -41,7 +42,8 @@ export default function MoveOut() {
   const deductions: SettlementLine[] = lines
     .filter((l) => l.label.trim() && Number(l.amount) > 0)
     .map((l) => ({ label: l.label.trim(), amount: rupees(Number(l.amount)) }));
-  const result = settle(stay.deposit, deductions);
+  const credit = creditForStay(db, stay);
+  const result = settle(stay.deposit + credit, deductions);
 
   const finish = async () => {
     const ok = await confirm({
@@ -130,6 +132,7 @@ export default function MoveOut() {
 
       <Card style={{ gap: 2 }}>
         <KeyValue label="Deposit held" value={formatINR(stay.deposit)} />
+        {credit > 0 && <KeyValue label="Advance credit" value={formatINR(credit)} />}
         {deductions.map((d, i) => (
           <KeyValue key={i} label={d.label} value={`−${formatINR(d.amount)}`} tone={colors.danger} />
         ))}
@@ -144,7 +147,7 @@ export default function MoveOut() {
         </View>
       </Card>
       {result.stillDue > 0 && (
-        <Banner tone="danger" icon="alert-circle-outline" title={`${formatINR(result.stillDue)} more than the deposit`} message="This amount stays as a due for the tenant to pay." />
+        <Banner tone="danger" icon="alert-circle-outline" title={`${formatINR(result.stillDue)} more than the ${credit > 0 ? 'deposit and credit' : 'deposit'}`} message="This amount stays as a due for the tenant to pay." />
       )}
       {checked.length < CHECKLIST.length && (
         <Text variant="small" color={colors.muted} align="center">

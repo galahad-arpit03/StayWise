@@ -1,4 +1,4 @@
-import { addDays, formatDate, formatINR, rupees, toRupees } from '@staywise/shared';
+import { addDays, formatDate, formatINR, isValidISODate, rupees, toRupees } from '@staywise/shared';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Linking, Pressable, View } from 'react-native';
@@ -30,13 +30,15 @@ export default function NewTenant() {
   const params = useLocalSearchParams<{ bed?: string }>();
 
   const vacant = useMemo(() => bedViews(db, info.pgIds).filter((v) => v.status === 'vacant'), [db, info.pgIds]);
-  const [step, setStep] = useState(params.bed && vacant.some((v) => v.bed.id === params.bed) ? 1 : 0);
+  // Opened from the bed map: the bed is chosen already, so start on step 2 with that room's rent.
+  const [preset] = useState(() => vacant.find((v) => v.bed.id === params.bed));
+  const [step, setStep] = useState(preset ? 1 : 0);
   const [bedId, setBedId] = useState<string | undefined>(params.bed);
   const [form, setForm] = useState({ name: '', phone: '', email: '', occupation: '', emergencyName: '', emergencyPhone: '' });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const bedView = vacant.find((v) => v.bed.id === bedId);
-  const [rent, setRent] = useState('');
-  const [deposit, setDeposit] = useState('');
+  const [rent, setRent] = useState(preset ? String(toRupees(preset.room.rent)) : '');
+  const [deposit, setDeposit] = useState(preset ? String(toRupees(preset.room.deposit)) : '');
   const [from, setFrom] = useState(today());
   // Keeps the bed details, because after the move-in the bed is no longer in the vacant list.
   const [done, setDone] = useState<{ tenantId: string; name: string; phone: string; bed: NonNullable<typeof bedView> } | null>(null);
@@ -48,7 +50,7 @@ export default function NewTenant() {
 
   const rentPaise = rupees(Number(rent.replace(/,/g, '')) || 0);
   const depositPaise = rupees(Number(deposit.replace(/,/g, '')) || 0);
-  const preview = bedView && rentPaise > 0 && /^\d{4}-\d{2}-\d{2}$/.test(from) ? firstMonthPreview(rentPaise, from, bedView.pg) : null;
+  const preview = bedView && rentPaise > 0 && isValidISODate(from) ? firstMonthPreview(rentPaise, from, bedView.pg) : null;
 
   const next = () => {
     if (step === 0) {
@@ -65,7 +67,7 @@ export default function NewTenant() {
       if (Object.keys(e).length) return;
     }
     if (step === 2) {
-      if (rentPaise <= 0 || !/^\d{4}-\d{2}-\d{2}$/.test(from)) return;
+      if (rentPaise <= 0 || !isValidISODate(from)) return;
     }
     setStep((s) => s + 1);
   };
@@ -234,7 +236,7 @@ export default function NewTenant() {
                   return <Button key={d} size="sm" label={d === 0 ? 'Today' : d === 1 ? 'Tomorrow' : formatDate(v, { year: false })} variant={from === v ? 'primary' : 'secondary'} onPress={() => setFrom(v)} />;
                 })}
               </View>
-              <Field placeholder="YYYY-MM-DD" value={from} onChangeText={setFrom} hint="A future date reserves the bed until they arrive." />
+              <Field placeholder="YYYY-MM-DD" value={from} onChangeText={setFrom} error={isValidISODate(from) ? undefined : 'Enter a real date, like 2027-01-15.'} hint="A future date reserves the bed until they arrive." />
             </View>
           </Card>
           {preview && (

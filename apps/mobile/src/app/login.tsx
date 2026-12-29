@@ -52,8 +52,9 @@ export default function Login() {
     }, 500);
   };
 
-  const verify = () => {
-    if (code.length !== 6) {
+  // The code is passed in, because state has not caught up yet when the last digit is typed.
+  const verify = (value: string) => {
+    if (value.length !== 6) {
       setError('Enter the 6-digit code.');
       return;
     }
@@ -151,7 +152,7 @@ export default function Login() {
               {error}
             </Text>
           )}
-          <Button label="Verify and sign in" size="lg" onPress={verify} disabled={code.length !== 6} />
+          <Button label="Verify and sign in" size="lg" onPress={() => verify(code)} disabled={code.length !== 6} />
           <View style={styles.hint}>
             <Icon name="information-circle-outline" size={18} color={colors.info} />
             <Text variant="small" color={colors.text} style={{ flex: 1 }}>
@@ -247,7 +248,7 @@ export default function Login() {
   );
 }
 
-function CodeInput({ value, onChange, onDone }: { value: string; onChange: (v: string) => void; onDone: () => void }) {
+function CodeInput({ value, onChange, onDone }: { value: string; onChange: (v: string) => void; onDone: (v: string) => void }) {
   const ref = useRef<React.ComponentRef<typeof TextInput>>(null);
   return (
     <Pressable onPress={() => ref.current?.focus()} style={{ flexDirection: 'row', gap: space.sm }} accessibilityLabel="Verification code">
@@ -267,7 +268,7 @@ function CodeInput({ value, onChange, onDone }: { value: string; onChange: (v: s
         onChangeText={(t) => {
           const v = t.replace(/\D/g, '').slice(0, 6);
           onChange(v);
-          if (v.length === 6) setTimeout(onDone, 50);
+          if (v.length === 6) setTimeout(() => onDone(v), 50);
         }}
         keyboardType="number-pad"
         textContentType="oneTimeCode"

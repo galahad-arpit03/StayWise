@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { cashWithManager, formatINR, formatINRCompact, partMonthRent, rupees, settle } from './money';
-import { daysStayedInMonth, addMonths, daysInMonth } from './dates';
+import { daysStayedInMonth, addMonths, daysInMonth, isValidISODate } from './dates';
 
 describe('formatINR', () => {
   it('uses Indian grouping', () => {
@@ -59,5 +59,11 @@ describe('dates', () => {
   it('handles month ends and leap years', () => {
     expect(addMonths('2026-01-31', 1)).toBe('2026-02-28');
     expect(daysInMonth(2028, 2)).toBe(29);
+  });
+  it('refuses dates that do not exist', () => {
+    expect(isValidISODate('2028-02-29')).toBe(true);
+    expect(isValidISODate('2027-02-31')).toBe(false);
+    expect(isValidISODate('2026-13-01')).toBe(false);
+    expect(isValidISODate('1-2-2026')).toBe(false);
   });
 });

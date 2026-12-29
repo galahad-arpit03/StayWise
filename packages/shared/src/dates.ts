@@ -12,6 +12,11 @@ export function parseISODate(s: ISODate): Date {
   return new Date(y, m - 1, d);
 }
 
+/** True only for a real calendar date in YYYY-MM-DD form, so 2027-02-31 is refused. */
+export function isValidISODate(s: string): boolean {
+  return /^\d{4}-\d{2}-\d{2}$/.test(s) && toISODate(parseISODate(s)) === s;
+}
+
 export function daysInMonth(year: number, month1to12: number): number {
   return new Date(year, month1to12, 0).getDate();
 }

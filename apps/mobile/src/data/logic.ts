@@ -101,6 +101,27 @@ export function allocate(dues: Due[], amount: Paise, preferDueId?: ID) {
   return { allocations, credit: left };
 }
 
+const unallocated = (p: Payment) => (p.status === 'confirmed' ? Math.max(p.amount - p.allocations.reduce((s, a) => s + a.amount, 0), 0) : 0);
+
+/** Money a tenant paid beyond their dues. Credit already returned at move-out is not counted again. */
+export function creditForStay(db: DB, stay: Stay): Paise {
+  const extra = db.payments.filter((p) => p.stayId === stay.id).reduce((s, p) => s + unallocated(p), 0);
+  return Math.max(extra - (stay.settlement?.credit ?? 0), 0);
+}
+
+/** Uses advance credit to pay open dues. Run this whenever new dues are added. */
+export function applyCredit(db: DB) {
+  for (const p of db.payments) {
+    const left = unallocated(p);
+    if (left <= 0 || db.stays.find((s) => s.id === p.stayId)?.status === 'closed') continue;
+    const { allocations } = allocate(db.dues.filter((d) => d.stayId === p.stayId), left);
+    for (const a of allocations) {
+      db.dues.find((d) => d.id === a.dueId)!.paid += a.amount;
+      p.allocations.push(a);
+    }
+  }
+}
+
 export function nextReceiptNo(db: DB, pg: PG): { receiptNo: string; counter: number } {
   const counter = (db.receiptCounters[pg.id] ?? 0) + 1;
   return { receiptNo: `${pg.code}-${String(counter).padStart(4, '0')}`, counter };

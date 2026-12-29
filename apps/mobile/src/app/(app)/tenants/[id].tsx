@@ -20,7 +20,7 @@ import {
   useFeedback,
   useIsWide,
 } from '@/components/ui';
-import { dueBalance, noticeCheck } from '@/data/logic';
+import { creditForStay, dueBalance, noticeCheck } from '@/data/logic';
 import { duesForStay } from '@/data/selectors';
 import { useSessionInfo, useStore } from '@/data/store';
 import type { DocKind } from '@/data/types';
@@ -54,6 +54,7 @@ export default function TenantProfile() {
   const bed = db.beds.find((b) => b.id === stay.bedId)!;
   const room = db.rooms.find((r) => r.id === bed.roomId)!;
   const dues = duesForStay(db, stay.id);
+  const credit = creditForStay(db, stay);
   const balance = dues.reduce((s, d) => s + dueBalance(d), 0);
   const payments = db.payments.filter((p) => p.stayId === stay.id).sort((a, b) => b.date.localeCompare(a.date));
   const meta = stayStatusMeta[stay.status];
@@ -87,7 +88,7 @@ export default function TenantProfile() {
             style={{ flex: 1 }}
             onPress={() => Linking.openURL(`https://wa.me/${phoneDigits}`)}
           />
-          {stay.status !== 'closed' && stay.status !== 'reserved' && (
+          {((stay.status !== 'closed' && stay.status !== 'reserved') || balance > 0) && (
             <Button label="Payment" icon="add" size="sm" style={{ flex: 1 }} onPress={() => router.push(`/money/record?stay=${stay.id}`)} />
           )}
         </View>
@@ -135,6 +136,11 @@ export default function TenantProfile() {
               Balance due
             </Text>
             <Amount value={balance} size="lg" color={balance > 0 ? colors.danger : colors.success} />
+            {credit > 0 && (
+              <Text variant="small" color={colors.muted}>
+                Advance credit: {formatINR(credit)}
+              </Text>
+            )}
           </View>
           <View style={{ alignItems: 'flex-end' }}>
             <Text variant="small" color={colors.muted}>
@@ -195,10 +201,12 @@ export default function TenantProfile() {
         <Section title="Move-out settlement">
           <Card style={{ gap: 2 }}>
             <KeyValue label="Deposit held" value={formatINR(stay.deposit)} />
+            {!!stay.settlement.credit && <KeyValue label="Advance credit" value={formatINR(stay.settlement.credit)} />}
             {stay.settlement.deductions.map((d) => (
               <KeyValue key={d.label} label={d.label} value={`−${formatINR(d.amount)}`} />
             ))}
             <KeyValue label="Refunded" value={formatINR(stay.settlement.refund)} strong tone={colors.success} />
+            {stay.settlement.stillDue > 0 && <KeyValue label="Left to pay at move-out" value={formatINR(stay.settlement.stillDue)} strong tone={colors.danger} />}
           </Card>
         </Section>
       )}

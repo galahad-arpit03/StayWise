@@ -1,8 +1,9 @@
 import { addDays, monthKey, rupees, settle, type ISODate, type Paise } from '@staywise/shared';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
-import { allocate, generateRentDues, newId, nextReceiptNo, rentDueFor, today } from './logic';
+import { allocate, applyCredit, creditForStay, generateRentDues, newId, nextReceiptNo, rentDueFor, today } from './logic';
 import { createSeed } from './seed';
+import { cashPositions } from './selectors';
 import type {
   AppNotification,
   Complaint,
@@ -128,6 +129,8 @@ export function useSessionInfo() {
       pgId: session.pgId,
       pgIds,
       pgs,
+      /** Every PG this person works for, whichever one is selected. Empty in the tenant role. */
+      staffPgIds: session.role === 'tenant' ? [] : user.assignments.flatMap((a) => (a.role === 'tenant' ? [] : a.pgIds)),
       isOwner: session.role === 'owner',
       tenantId: user.tenantId,
       contexts: user.assignments.flatMap((a) => [
@@ -349,6 +352,7 @@ function makeActions(update: (fn: Mutator) => void, getSession: () => Session | 
         stay.status = 'active';
         if (stay.from > today()) stay.from = today();
         db.dues.push(...generateRentDues(db));
+        applyCredit(db);
       });
     },
 
@@ -384,13 +388,29 @@ function makeActions(update: (fn: Mutator) => void, getSession: () => Session | 
       update((db) => {
         const stay = db.stays.find((s) => s.id === stayId);
         if (!stay || stay.status === 'closed') return;
-        const result = settle(stay.deposit, deductions);
+        const credit = creditForStay(db, stay);
+        const result = settle(stay.deposit + credit, deductions);
         stay.status = 'closed';
         stay.to = on;
-        stay.settlement = { deductions, ...result, settledOn: on };
+        stay.settlement = { deductions, ...result, credit: credit || undefined, settledOn: on };
         // Unpaid rent is settled from the deposit, so those dues are cleared.
         for (const d of db.dues.filter((x) => x.stayId === stayId && x.paid < x.amount && !x.waived)) {
           d.waived = { reason: 'Settled from deposit at move-out', by: me() };
+        }
+        // Whatever the deposit could not cover stays as a due.
+        if (result.stillDue > 0) {
+          db.dues.push({
+            id: newId('due'),
+            stayId,
+            tenantId: stay.tenantId,
+            pgId: stay.pgId,
+            kind: 'settlement',
+            month: monthKey(on),
+            label: 'Move-out balance',
+            amount: result.stillDue,
+            paid: 0,
+            dueDate: on,
+          });
         }
         const bed = db.beds.find((b) => b.id === stay.bedId);
         if (bed) bed.vacantSince = on;
@@ -417,7 +437,10 @@ function makeActions(update: (fn: Mutator) => void, getSession: () => Session | 
       });
     },
 
-    recordHandover(pgId: ID, amount: Paise, note?: string) {
+    /** Returns false when the amount is more than the cash this person still has to hand over. */
+    recordHandover(pgId: ID, amount: Paise, note?: string): boolean {
+      const position = cashPositions(getDb(), [pgId]).find((p) => p.managerId === me());
+      if (amount <= 0 || !position || amount > position.holding - position.pendingHandover) return false;
       update((db) => {
         db.handovers.unshift({ id: newId('ho'), pgId, managerId: me(), amount, date: today(), status: 'recorded', note });
         const owners = db.users.filter((u) => u.assignments.some((a) => a.role === 'owner' && a.pgIds.includes(pgId))).map((u) => u.id);
@@ -428,6 +451,7 @@ function makeActions(update: (fn: Mutator) => void, getSession: () => Session | 
           href: '/money?tab=cash',
         });
       });
+      return true;
     },
 
     confirmHandover(id: ID) {

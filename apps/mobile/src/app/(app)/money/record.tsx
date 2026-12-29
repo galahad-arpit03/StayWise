@@ -24,7 +24,7 @@ export default function RecordPayment() {
   const [note, setNote] = useState('');
 
   const rows = useMemo(
-    () => tenantRows(db, info.pgIds).filter((r) => r.stay.status === 'active' || r.stay.status === 'notice' || (r.stay.status === 'reserved' && r.balance > 0)),
+    () => tenantRows(db, info.pgIds).filter((r) => r.stay.status === 'active' || r.stay.status === 'notice' || ((r.stay.status === 'reserved' || r.stay.status === 'closed') && r.balance > 0)),
     [db, info.pgIds],
   );
   const row = rows.find((r) => r.stay.id === stayId);

@@ -1,4 +1,4 @@
-import { addDays, formatDate } from '@staywise/shared';
+import { addDays, formatDate, isValidISODate } from '@staywise/shared';
 import { useState } from 'react';
 import { View } from 'react-native';
 
@@ -24,7 +24,7 @@ export function NoticeSheet({
 }) {
   const suggestions = [noticeDays, noticeDays + 15, 15].filter((v, i, a) => a.indexOf(v) === i).map((d) => addDays(today(), d));
   const [date, setDate] = useState(suggestions[0]);
-  const valid = /^\d{4}-\d{2}-\d{2}$/.test(date) && date > today();
+  const valid = isValidISODate(date) && date > today();
   const result = valid ? check(date) : null;
   return (
     <Sheet

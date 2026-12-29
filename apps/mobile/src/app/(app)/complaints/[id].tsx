@@ -15,7 +15,8 @@ export default function ComplaintDetail() {
   const { db, actions } = useStore();
   const { toast } = useFeedback();
   const [note, setNote] = useState('');
-  const c = db.complaints.find((x) => x.id === id);
+  // Tenants see only their own requests; staff see those of the PGs they work for.
+  const c = db.complaints.find((x) => x.id === id && (info.role === 'tenant' ? x.tenantId === info.tenantId : info.staffPgIds.includes(x.pgId)));
 
   if (!c) {
     return (

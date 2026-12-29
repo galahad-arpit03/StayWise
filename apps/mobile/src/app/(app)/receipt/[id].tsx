@@ -4,15 +4,18 @@ import { Platform, Share, StyleSheet, View } from 'react-native';
 
 import { Logo } from '@/components/brand';
 import { Amount } from '@/components/domain';
-import { Badge, Banner, Button, Card, Divider, EmptyState, KeyValue, Screen, Text } from '@/components/ui';
-import { useStore } from '@/data/store';
+import { Badge, Banner, Button, Card, Divider, EmptyState, KeyValue, Screen, Text, useFeedback } from '@/components/ui';
+import { useSessionInfo, useStore } from '@/data/store';
 import { paymentStatusMeta } from '@/lib/labels';
 import { colors, radius, space } from '@/theme';
 
 export default function Receipt() {
   const { id } = useLocalSearchParams<{ id: string }>();
+  const info = useSessionInfo()!;
   const { db } = useStore();
-  const p = db.payments.find((x) => x.id === id);
+  const { toast } = useFeedback();
+  // Tenants see only their own receipts; staff see those of the PGs they work for.
+  const p = db.payments.find((x) => x.id === id && (info.role === 'tenant' ? x.tenantId === info.tenantId : info.staffPgIds.includes(x.pgId)));
 
   if (!p) {
     return (
@@ -33,11 +36,20 @@ export default function Receipt() {
   const meta = paymentStatusMeta[p.status];
   const confirmed = p.status === 'confirmed';
 
-  const share = () => {
+  const credit = confirmed ? p.amount - p.allocations.reduce((s, a) => s + a.amount, 0) : 0;
+
+  const share = async () => {
     const text = `${pg.name}\nReceipt ${p.receiptNo}\n${tenant.name}, Room ${room.number}\n${formatINR(p.amount)} by ${p.mode === 'cash' ? 'cash' : 'UPI'} on ${formatDate(p.date)}`;
     if (Platform.OS === 'web') {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      (globalThis as any).navigator?.clipboard?.writeText(text);
+      const clipboard = (globalThis as any).navigator?.clipboard;
+      try {
+        if (!clipboard) throw new Error('No clipboard');
+        await clipboard.writeText(text);
+        toast('Receipt copied');
+      } catch {
+        toast('Could not copy the receipt', 'danger');
+      }
       return;
     }
     Share.share({ message: text });
@@ -89,7 +101,7 @@ export default function Receipt() {
             {p.reference && <KeyValue label="UPI reference" value={p.reference} />}
             {by && <KeyValue label={p.mode === 'cash' ? 'Collected by' : 'Confirmed by'} value={by} />}
           </View>
-          {p.allocations.length > 0 && (
+          {(p.allocations.length > 0 || credit > 0) && (
             <>
               <Divider />
               <View style={{ gap: 2 }}>
@@ -100,6 +112,7 @@ export default function Receipt() {
                   const d = db.dues.find((x) => x.id === a.dueId);
                   return <KeyValue key={a.dueId} label={d?.label ?? 'Due'} value={formatINR(a.amount)} />;
                 })}
+                {credit > 0 && <KeyValue label={stay.status === 'closed' ? 'Advance credit' : 'Advance credit for the next rent'} value={formatINR(credit)} />}
               </View>
             </>
           )}

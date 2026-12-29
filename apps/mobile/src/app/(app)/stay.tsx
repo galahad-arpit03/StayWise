@@ -78,10 +78,12 @@ export default function MyStay() {
         <Section title="Deposit settlement">
           <Card style={{ gap: 2 }}>
             <KeyValue label="Deposit" value={formatINR(stay.deposit)} />
+            {!!stay.settlement.credit && <KeyValue label="Advance credit" value={formatINR(stay.settlement.credit)} />}
             {stay.settlement.deductions.map((d) => (
               <KeyValue key={d.label} label={d.label} value={`−${formatINR(d.amount)}`} tone={colors.danger} />
             ))}
             <KeyValue label="Refund" value={formatINR(stay.settlement.refund)} strong tone={colors.success} />
+            {stay.settlement.stillDue > 0 && <KeyValue label="Left to pay at move-out" value={formatINR(stay.settlement.stillDue)} strong tone={colors.danger} />}
           </Card>
         </Section>
       )}

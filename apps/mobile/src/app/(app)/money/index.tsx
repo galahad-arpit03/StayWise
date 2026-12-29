@@ -82,7 +82,7 @@ export default function Money() {
       {tab === 'confirm' && <ConfirmTab payments={submitted} />}
       {tab === 'payments' && <PaymentsTab />}
       {tab === 'cash' && <CashTab />}
-      {tab === 'deposits' && <DepositsTab />}
+      {tab === 'deposits' && info.isOwner && <DepositsTab />}
     </Screen>
   );
 }
@@ -335,6 +335,9 @@ function CashTab() {
   const [amount, setAmount] = useState('');
   const [note, setNote] = useState('');
   const myPositions = positions.filter((p) => p.managerId === info.user.id);
+  const target = myPositions.find((p) => p.pg.id === handoverPg);
+  const available = target ? Math.max(target.holding - target.pendingHandover, 0) : 0;
+  const tooMuch = rupees(Number(amount) || 0) > available;
 
   return (
     <>
@@ -366,14 +369,14 @@ function CashTab() {
               <KeyValue label="Handed over (confirmed)" value={`−${formatINR(p.handedOver)}`} />
               {p.pendingHandover > 0 && <KeyValue label="Waiting for owner" value={formatINR(p.pendingHandover)} tone={colors.warning} />}
             </View>
-            {p.managerId === info.user.id && p.holding > 0 && (
+            {p.managerId === info.user.id && p.holding - p.pendingHandover > 0 && (
               <Button
                 label="Record handover"
                 icon="swap-horizontal-outline"
                 variant="soft"
                 onPress={() => {
                   setHandoverPg(p.pg.id);
-                  setAmount(String(Math.round((p.holding - p.pendingHandover) / 100)));
+                  setAmount(String(Math.floor((p.holding - p.pendingHandover) / 100)));
                 }}
               />
             )}
@@ -463,9 +466,12 @@ function CashTab() {
           <Button
             label="Record handover"
             style={{ flex: 1 }}
-            disabled={!Number(amount)}
+            disabled={!Number(amount) || tooMuch}
             onPress={() => {
-              actions.recordHandover(handoverPg!, rupees(Number(amount)), note || undefined);
+              if (!actions.recordHandover(handoverPg!, rupees(Number(amount)), note || undefined)) {
+                toast('You cannot hand over more cash than you hold.', 'danger');
+                return;
+              }
               toast('Handover recorded. The owner will confirm it.');
               setHandoverPg(null);
               setNote('');
@@ -477,10 +483,17 @@ function CashTab() {
         </Text>
         {myPositions.length > 0 && (
           <Text variant="small" color={colors.muted}>
-            Cash with you now: {formatINR(myPositions.find((p) => p.pg.id === handoverPg)?.holding ?? 0)}
+            Cash you can hand over: {formatINR(available)}
           </Text>
         )}
-        <Field label="Amount" prefix="₹" keyboardType="number-pad" value={amount} onChangeText={(t) => setAmount(t.replace(/\D/g, ''))} />
+        <Field
+          label="Amount"
+          prefix="₹"
+          keyboardType="number-pad"
+          value={amount}
+          onChangeText={(t) => setAmount(t.replace(/\D/g, ''))}
+          error={handoverPg && tooMuch ? `You can hand over up to ${formatINR(available)}.` : undefined}
+        />
         <Field label="Note (optional)" placeholder="e.g. Handed over at the office" value={note} onChangeText={setNote} />
       </Sheet>
     </>

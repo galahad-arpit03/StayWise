@@ -92,6 +92,8 @@ export interface Settlement {
   deductions: SettlementLine[];
   refund: Paise;
   stillDue: Paise;
+  /** Advance credit returned together with the deposit. */
+  credit?: Paise;
   settledOn: ISODate;
 }
 
@@ -111,7 +113,7 @@ export interface Stay {
   settlement?: Settlement;
 }
 
-export type DueKind = 'rent' | 'deposit' | 'late_fee';
+export type DueKind = 'rent' | 'deposit' | 'late_fee' | 'settlement';
 
 export interface Due {
   id: ID;
